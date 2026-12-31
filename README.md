@@ -2,7 +2,7 @@
 
 Maintained by [Nick One-Drop](https://github.com/nick-onedrop).
 
-MLX model ports for Apple Silicon. The first model is SANA-Sprint 0.6B, extracted from Floyd's existing Python implementation.
+MLX model ports for Apple Silicon. The first model is SANA-Sprint 0.6B.
 
 - **Original project:** [SANA](https://github.com/NVlabs/Sana)
 - **Original model weights:** [SANA-Sprint 0.6B Diffusers checkpoint](https://huggingface.co/Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers/tree/aa76e7f4f4928f378716b6716a2130fba3caf5b1)
