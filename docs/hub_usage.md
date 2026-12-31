@@ -1,6 +1,6 @@
 # Installing and using the verified Hub snapshot
 
-Python 3.12+, Apple Silicon and Metal are required. PyTorch is not a runtime dependency. The source and model repositories were private when this snapshot was validated; private access requires authorization.
+Python 3.12+, Apple Silicon and Metal are required. PyTorch is not a runtime dependency. The source and model repositories are public; cloning and model downloads do not require login.
 
 ## Validated revisions
 
@@ -22,14 +22,14 @@ uv sync --locked
 
 The clean validation installed an export of this exact source commit using `uv sync --locked --no-editable` in a separate environment. It did not test an unauthenticated GitHub clone while the source repository was private.
 
-For private model access, log in locally before downloading:
+No Hugging Face token is required for this public model. If you also use private models, you can authenticate locally:
 
 ```bash
 .venv/bin/hf auth login
 .venv/bin/hf auth whoami
 ```
 
-Choose a cache location with room for approximately 3.50 GB of release files plus temporary/cache space. Reuse that directory on subsequent runs. Set `HF_HOME` and `HF_XET_CACHE` before login and Python startup if authentication data and auxiliary caches also need a chosen location. A `cache_dir` argument controls the model snapshot cache, not every auxiliary cache.
+Choose a cache location with room for approximately 3.50 GB of release files plus temporary/cache space. Reuse that directory on subsequent runs. Set `HF_HOME` and `HF_XET_CACHE` before Python startup (and before login if used) if authentication data and auxiliary caches also need a chosen location. A `cache_dir` argument controls the model snapshot cache, not every auxiliary cache.
 
 ## Generate
 

@@ -4,7 +4,7 @@ Maintained by [Nick One-Drop](https://github.com/nick-onedrop).
 
 MLX model ports for Apple Silicon. The first model is SANA-Sprint 0.6B, extracted from Floyd's existing Python implementation.
 
-Local conversion, full-checkpoint numerical comparisons, and fixed-prompt quantization/performance evaluation are complete for the recorded M4 Pro setup. The runtime does not require PyTorch. The prepared model is private; no public model release has been made.
+Local conversion, full-checkpoint numerical comparisons, and fixed-prompt quantization/performance evaluation are complete for the recorded M4 Pro setup. The runtime does not require PyTorch. The SANA-Sprint release is available on [Hugging Face](https://huggingface.co/Nick-OneDrop/Sana-Sprint-0.6B-MLX-DiT4bit-Gemma8bit).
 
 ## Local setup
 
@@ -93,7 +93,7 @@ See the [numerical and benchmark report](benchmarks/results/sana_sprint/evaluati
 
 ## Hub release loader
 
-Use a local release directory or the verified private Hub snapshot:
+Use a local release directory or the verified Hub snapshot:
 
 ```python
 from mlx_ports import load
@@ -107,7 +107,7 @@ pipe = load(
 image = pipe.generate("A quiet seaside town at sunset", seed=42)
 ```
 
-The download is about 3.50 GB plus temporary/cache space. Private access requires local Hugging Face login. Model weights are selected from that release's manifest only; the resolved Hub commit is pinned for the entire download. `verify_checksums=True` reads and verifies every file before loading. To use a local release, pass its directory instead of the repository ID.
+The download is about 3.50 GB plus temporary/cache space. Public downloads do not require login. Model weights are selected from that release's manifest only; the resolved Hub commit is pinned for the entire download. `verify_checksums=True` reads and verifies every file before loading. To use a local release, pass its directory instead of the repository ID.
 
 The CLI accepts the release directory/repository ID as `--model`, without `--text-encoder`. That option remains available for separate development artifacts. A clean non-editable installation of source commit `fcbdac12c24394608b80402180cd83ce78ce1612` passed pinned Hub download and checksum verification. Three online and three offline images matched the uploaded samples pixel for pixel; the offline process attempted no network connections. This smoke test does not rerun the numerical or performance benchmarks. See [installation, offline use and HTTP download fallback](docs/hub_usage.md) and the [verification record](benchmarks/results/sana_sprint/hub_validation.json).
 

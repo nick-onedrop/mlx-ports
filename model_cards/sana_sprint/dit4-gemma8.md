@@ -30,7 +30,7 @@ pipe = load(
     cache_dir="/path/to/model-cache",
     verify_checksums=True,
 )
-image = pipe.generate("A quiet seaside town at sunset", num_inference_steps=2, seed=42)
+image = pipe.generate("A red fox standing in snow beneath dark pine trees", num_inference_steps=2, seed=42)
 image.save("output.png")
 ```
 
@@ -39,7 +39,7 @@ The loader fetches this release's files only, pins the resolved Hub commit, and 
 For offline use pass `local_files_only=True`, or supply a local release directory.
 Set `HF_HOME` and `HF_XET_CACHE` before starting Python if temporary/cache storage also needs a particular volume.
 
-The verified weight snapshot is `0d3262554a055081b0ff288bc2a387642a8028b1`, with source runtime `fcbdac12c24394608b80402180cd83ce78ce1612`. Both repositories were private during validation and require authorized access until publication. The release download is about 3.50 GB plus temporary/cache space. To use the validated source, run `git checkout fcbdac12c24394608b80402180cd83ce78ce1612` and `uv sync --locked` in the source checkout before running the example.
+The verified weight snapshot is `0d3262554a055081b0ff288bc2a387642a8028b1`, with source runtime `fcbdac12c24394608b80402180cd83ce78ce1612`. Both repositories were private during the original validation. They are now public and can be downloaded without login. The release download is about 3.50 GB plus temporary/cache space. To use the validated source, run `git checkout fcbdac12c24394608b80402180cd83ce78ce1612` and `uv sync --locked` in the source checkout before running the example.
 
 A separate non-editable installation downloaded and checksum-verified all 30 release files. Three online outputs and three outputs from a separate offline process matched the uploaded examples pixel for pixel. The offline process had no saved token, blocked socket connections and made zero connection attempts. This is a loader/install smoke test; the performance and quantization measurements below were not rerun.
 
