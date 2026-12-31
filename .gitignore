@@ -1,0 +1,29 @@
+workspace/
+# Local agent instructions and publication work records.
+AGENTS.md
+HANDOFF.md
+/docs/status.md
+/docs/publication_review.md
+/docs/release_checklist.md
+/docs/release_report.md
+.agents/
+.codex/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.gguf
+*.egg-info/
+build/
+dist/
+
+# Local evaluation logs can contain machine-specific paths.
+benchmarks/results/**/*.log

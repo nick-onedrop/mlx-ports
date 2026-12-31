@@ -1,0 +1,17 @@
+mlx-ports
+MLX adaptations and packaging Copyright 2026 Nick One-Drop.
+
+This project adapts implementations described in Hugging Face Diffusers and Transformers,
+SANA-Sprint, DC-AE and Gemma 2. Source code is licensed under Apache-2.0; this does not
+relicense any model weights. See licenses/model-license-review.md.
+
+Preserved upstream attribution:
+- Copyright 2025 SANA-Sprint Authors and The HuggingFace Team. All rights reserved.
+- Copyright 2026 The HuggingFace Team. All rights reserved.
+- Copyright 2025 MIT, Tsinghua University, NVIDIA CORPORATION and The HuggingFace Team.
+- Copyright 2024 Google Inc. HuggingFace Inc. team. All rights reserved.
+
+MLX adaptations change tensor layouts, implement the DiT, DC-AE decoder and Gemma
+operations in MLX, cache attention context, split decoder convolution rows, add
+quantization, and provide model loading, conversion, validation and packaging.
+Original library dependencies retain their own licenses and notices.

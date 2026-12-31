@@ -1,0 +1,389 @@
+{
+  "passed": true,
+  "comparisons": [
+    {
+      "name": "\ube14\ub85d  0 (\uaca9\ub9ac)",
+      "max_abs_error": 2.288818359375e-05,
+      "relative_max_error": 3.2226240237597623e-07,
+      "cosine": 0.9999999999999886,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d  1 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001068115234375,
+      "relative_max_error": 4.992931079505224e-07,
+      "cosine": 0.9999999999999758,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d  2 (\uaca9\ub9ac)",
+      "max_abs_error": 0.000244140625,
+      "relative_max_error": 4.5179933603569575e-07,
+      "cosine": 0.9999999999999739,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d  3 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001220703125,
+      "relative_max_error": 1.8668814576013018e-07,
+      "cosine": 0.999999999999992,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d  4 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001220703125,
+      "relative_max_error": 1.630063057359311e-07,
+      "cosine": 0.9999999999999957,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d  5 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001220703125,
+      "relative_max_error": 1.5460991493285174e-07,
+      "cosine": 0.9999999999999974,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d  6 (\uaca9\ub9ac)",
+      "max_abs_error": 0.00018310546875,
+      "relative_max_error": 2.3404318892582524e-07,
+      "cosine": 0.9999999999999971,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d  7 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001220703125,
+      "relative_max_error": 1.6472319379164872e-07,
+      "cosine": 0.9999999999999961,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d  8 (\uaca9\ub9ac)",
+      "max_abs_error": 0.00018310546875,
+      "relative_max_error": 2.683331466927224e-07,
+      "cosine": 0.9999999999999946,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d  9 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001220703125,
+      "relative_max_error": 1.8531166039340368e-07,
+      "cosine": 0.9999999999999941,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 10 (\uaca9\ub9ac)",
+      "max_abs_error": 0.00018310546875,
+      "relative_max_error": 3.0033204711128626e-07,
+      "cosine": 0.9999999999999961,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 11 (\uaca9\ub9ac)",
+      "max_abs_error": 0.000213623046875,
+      "relative_max_error": 4.1772069034430865e-07,
+      "cosine": 0.9999999999999902,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 12 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001220703125,
+      "relative_max_error": 2.2911709384212298e-07,
+      "cosine": 0.9999999999999896,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 13 (\uaca9\ub9ac)",
+      "max_abs_error": 0.00018310546875,
+      "relative_max_error": 3.159202314052511e-07,
+      "cosine": 0.9999999999999876,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 14 (\uaca9\ub9ac)",
+      "max_abs_error": 0.000152587890625,
+      "relative_max_error": 2.5216653925531993e-07,
+      "cosine": 0.9999999999999887,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 15 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001220703125,
+      "relative_max_error": 1.950415940827501e-07,
+      "cosine": 0.9999999999999827,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 16 (\uaca9\ub9ac)",
+      "max_abs_error": 0.000152587890625,
+      "relative_max_error": 2.2931307159722793e-07,
+      "cosine": 0.9999999999999843,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 17 (\uaca9\ub9ac)",
+      "max_abs_error": 0.000152587890625,
+      "relative_max_error": 2.1625876658975064e-07,
+      "cosine": 0.9999999999999843,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 18 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001220703125,
+      "relative_max_error": 1.6826627599724481e-07,
+      "cosine": 0.9999999999999822,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 19 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001983642578125,
+      "relative_max_error": 2.722619370942564e-07,
+      "cosine": 0.9999999999999732,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 20 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001220703125,
+      "relative_max_error": 1.5533028694396902e-07,
+      "cosine": 0.9999999999999729,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 21 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001220703125,
+      "relative_max_error": 1.5183680398103953e-07,
+      "cosine": 0.9999999999999722,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 22 (\uaca9\ub9ac)",
+      "max_abs_error": 0.000568389892578125,
+      "relative_max_error": 6.937094021703625e-07,
+      "cosine": 0.9999999999999538,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 23 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001373291015625,
+      "relative_max_error": 1.62958786926099e-07,
+      "cosine": 0.9999999999999575,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 24 (\uaca9\ub9ac)",
+      "max_abs_error": 0.00018310546875,
+      "relative_max_error": 2.3575303172504973e-07,
+      "cosine": 0.9999999999999344,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 25 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0001220703125,
+      "relative_max_error": 1.6641539329074707e-07,
+      "cosine": 0.9999999999999042,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 26 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0003662109375,
+      "relative_max_error": 3.773047424376339e-07,
+      "cosine": 0.9999999999998985,
+      "passed": true
+    },
+    {
+      "name": "\ube14\ub85d 27 (\uaca9\ub9ac)",
+      "max_abs_error": 0.0003662109375,
+      "relative_max_error": 2.886076460823677e-07,
+      "cosine": 0.9999999999999887,
+      "passed": true
+    },
+    {
+      "name": "\ucd5c\uc885 latent (x0/\u03c3_d)",
+      "max_abs_error": 6.985664367675781e-05,
+      "relative_max_error": 1.4072958057013443e-05,
+      "cosine": 0.9999999999931647,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d  0 (\uaca9\ub9ac) Efficient",
+      "max_abs_error": 2.86102294921875e-06,
+      "relative_max_error": 2.519843346378842e-07,
+      "cosine": 0.9999999999999776,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d  1 (\uaca9\ub9ac) Efficient",
+      "max_abs_error": 4.76837158203125e-06,
+      "relative_max_error": 4.279945408440326e-07,
+      "cosine": 0.9999999999999521,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d  2 (\uaca9\ub9ac) Efficient",
+      "max_abs_error": 7.62939453125e-06,
+      "relative_max_error": 6.874099492966421e-07,
+      "cosine": 0.9999999999999402,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d  3 (\uaca9\ub9ac) UpBlock",
+      "max_abs_error": 0.00025844573974609375,
+      "relative_max_error": 1.2831796642823199e-05,
+      "cosine": 0.9999999999879569,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d  4 (\uaca9\ub9ac) Efficient",
+      "max_abs_error": 6.198883056640625e-06,
+      "relative_max_error": 3.1317778900720907e-07,
+      "cosine": 0.9999999999999405,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d  5 (\uaca9\ub9ac) Efficient",
+      "max_abs_error": 1.239776611328125e-05,
+      "relative_max_error": 6.361189307525825e-07,
+      "cosine": 0.9999999999999247,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d  6 (\uaca9\ub9ac) Efficient",
+      "max_abs_error": 1.1444091796875e-05,
+      "relative_max_error": 6.014268249996291e-07,
+      "cosine": 0.9999999999999111,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d  7 (\uaca9\ub9ac) UpBlock",
+      "max_abs_error": 0.00022745132446289062,
+      "relative_max_error": 4.685719279324194e-06,
+      "cosine": 0.9999999999963286,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d  8 (\uaca9\ub9ac) Efficient",
+      "max_abs_error": 9.5367431640625e-06,
+      "relative_max_error": 2.0064496924072494e-07,
+      "cosine": 0.9999999999999359,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d  9 (\uaca9\ub9ac) Efficient",
+      "max_abs_error": 1.0967254638671875e-05,
+      "relative_max_error": 2.343373404611009e-07,
+      "cosine": 0.9999999999999264,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d 10 (\uaca9\ub9ac) Efficient",
+      "max_abs_error": 1.0013580322265625e-05,
+      "relative_max_error": 1.9982614744551006e-07,
+      "cosine": 0.9999999999999173,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d 11 (\uaca9\ub9ac) UpBlock",
+      "max_abs_error": 0.0004456043243408203,
+      "relative_max_error": 5.698266907334143e-06,
+      "cosine": 0.9999999999973099,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d 12 (\uaca9\ub9ac) ResBlock",
+      "max_abs_error": 0.00021076202392578125,
+      "relative_max_error": 2.701873735987667e-06,
+      "cosine": 0.9999999999989727,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d 13 (\uaca9\ub9ac) ResBlock",
+      "max_abs_error": 0.00022602081298828125,
+      "relative_max_error": 2.9000369736359476e-06,
+      "cosine": 0.9999999999984388,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d 14 (\uaca9\ub9ac) ResBlock",
+      "max_abs_error": 0.0002288818359375,
+      "relative_max_error": 2.967546907024777e-06,
+      "cosine": 0.9999999999983937,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d 15 (\uaca9\ub9ac) UpBlock",
+      "max_abs_error": 0.00058746337890625,
+      "relative_max_error": 3.959976059116169e-06,
+      "cosine": 0.9999999999988478,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d 16 (\uaca9\ub9ac) ResBlock",
+      "max_abs_error": 0.0003402233123779297,
+      "relative_max_error": 2.240603045858509e-06,
+      "cosine": 0.9999999999996861,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d 17 (\uaca9\ub9ac) ResBlock",
+      "max_abs_error": 0.000431060791015625,
+      "relative_max_error": 2.7710689027999274e-06,
+      "cosine": 0.9999999999995179,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d 18 (\uaca9\ub9ac) ResBlock",
+      "max_abs_error": 0.00037670135498046875,
+      "relative_max_error": 2.3928926701735607e-06,
+      "cosine": 0.9999999999996063,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d 19 (\uaca9\ub9ac) UpBlock",
+      "max_abs_error": 0.0045166015625,
+      "relative_max_error": 3.457379112272126e-06,
+      "cosine": 0.9999999999995253,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d 20 (\uaca9\ub9ac) ResBlock",
+      "max_abs_error": 0.00037384033203125,
+      "relative_max_error": 2.860112971894125e-07,
+      "cosine": 0.9999999999999667,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d 21 (\uaca9\ub9ac) ResBlock",
+      "max_abs_error": 0.00042724609375,
+      "relative_max_error": 3.2538462089112434e-07,
+      "cosine": 0.999999999999974,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ube14\ub85d 22 (\uaca9\ub9ac) ResBlock",
+      "max_abs_error": 0.00038909912109375,
+      "relative_max_error": 2.9492536838375996e-07,
+      "cosine": 0.9999999999999768,
+      "passed": true
+    },
+    {
+      "name": "\ub514\ucf54\ub354 \ucd9c\ub825 [-1,1] (\uac19\uc740 latent)",
+      "max_abs_error": 1.1712312698364258e-05,
+      "relative_max_error": 1.1114921043334163e-05,
+      "cosine": 0.9999999999967605,
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "latent": 1.4072958057013443e-05,
+    "decode": 1.1114921043334163e-05,
+    "psnr": 85.22633157726028
+  },
+  "framework": "CPU PyTorch FP32 vs MLX",
+  "versions": {
+    "torch": "2.15.0",
+    "diffusers": "0.43.0",
+    "transformers": "5.23.0",
+    "mlx": "0.32.4"
+  },
+  "python": "3.12.11"
+}

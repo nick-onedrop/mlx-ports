@@ -1,0 +1,178 @@
+{
+  "gemma_fp32_vs_upstream": [
+    {
+      "id": 0,
+      "metrics": {
+        "mae": 2.9754733990199174e-06,
+        "max_abs": 0.00011682510375976562,
+        "relative_max": 1.7267294104221272e-06,
+        "cosine": 0.9999999999980906
+      }
+    },
+    {
+      "id": 1,
+      "metrics": {
+        "mae": 2.966184900661991e-06,
+        "max_abs": 7.2479248046875e-05,
+        "relative_max": 1.0712770219761769e-06,
+        "cosine": 0.9999999999981888
+      }
+    },
+    {
+      "id": 2,
+      "metrics": {
+        "mae": 3.0988718133389485e-06,
+        "max_abs": 7.033348083496094e-05,
+        "relative_max": 1.0395615838255664e-06,
+        "cosine": 0.9999999999981874
+      }
+    },
+    {
+      "id": 3,
+      "metrics": {
+        "mae": 3.01779367426682e-06,
+        "max_abs": 6.67572021484375e-05,
+        "relative_max": 9.867025202412156e-07,
+        "cosine": 0.9999999999983459
+      }
+    },
+    {
+      "id": 4,
+      "metrics": {
+        "mae": 2.8975731561620967e-06,
+        "max_abs": 8.058547973632812e-05,
+        "relative_max": 1.1910908994340388e-06,
+        "cosine": 0.9999999999982994
+      }
+    },
+    {
+      "id": 5,
+      "metrics": {
+        "mae": 3.1512013025788414e-06,
+        "max_abs": 9.918212890625e-05,
+        "relative_max": 1.465958030072663e-06,
+        "cosine": 0.999999999998367
+      }
+    },
+    {
+      "id": 6,
+      "metrics": {
+        "mae": 3.073388024331182e-06,
+        "max_abs": 6.29425048828125e-05,
+        "relative_max": 9.303195190845746e-07,
+        "cosine": 0.9999999999982219
+      }
+    },
+    {
+      "id": 7,
+      "metrics": {
+        "mae": 3.218325400400346e-06,
+        "max_abs": 8.487701416015625e-05,
+        "relative_max": 1.2545217757352597e-06,
+        "cosine": 0.9999999999978384
+      }
+    },
+    {
+      "id": 8,
+      "metrics": {
+        "mae": 3.287454375241102e-06,
+        "max_abs": 8.392333984375e-05,
+        "relative_max": 1.2404260254460995e-06,
+        "cosine": 0.9999999999979985
+      }
+    },
+    {
+      "id": 9,
+      "metrics": {
+        "mae": 3.273172712651345e-06,
+        "max_abs": 8.96453857421875e-05,
+        "relative_max": 1.3250005271810608e-06,
+        "cosine": 0.9999999999981414
+      }
+    }
+  ],
+  "current_runtime_fp32_diffusion": [
+    {
+      "seed": 0,
+      "latent": {
+        "mae": 5.384580379796944e-06,
+        "max_abs": 0.0003103017807006836,
+        "relative_max": 7.350059353917641e-05,
+        "cosine": 0.9999999999277386
+      },
+      "decoded": {
+        "mae": 4.951364423836739e-06,
+        "max_abs": 0.0014074444770812988,
+        "relative_max": 0.0009343006937557551,
+        "cosine": 0.9999999996917007
+      },
+      "image": {
+        "mae": 0.0006361007690429688,
+        "max_abs": 1.0,
+        "relative_max": 0.00392156862745098,
+        "cosine": 0.9999999693600607,
+        "psnr_db": 80.09554440230986
+      }
+    },
+    {
+      "seed": 42,
+      "latent": {
+        "mae": 5.492278734919864e-06,
+        "max_abs": 0.00020045042037963867,
+        "relative_max": 5.6430245806324954e-05,
+        "cosine": 0.9999999999326886
+      },
+      "decoded": {
+        "mae": 4.564020358717909e-06,
+        "max_abs": 0.0010183751583099365,
+        "relative_max": 0.0006489799329198114,
+        "cosine": 0.9999999997544261
+      },
+      "image": {
+        "mae": 0.0005941390991210938,
+        "max_abs": 1.0,
+        "relative_max": 0.00392156862745098,
+        "cosine": 0.9999999760575349,
+        "psnr_db": 80.39192227488364
+      }
+    }
+  ],
+  "environment": {
+    "os": "macOS-26.1-arm64-arm-64bit",
+    "python": "3.12.11",
+    "versions": {
+      "mlx": "0.32.5",
+      "numpy": "2.6.0",
+      "transformers": "5.24.1"
+    },
+    "cpu": "Apple M4 Pro",
+    "unified_memory_bytes": 51539607552,
+    "metal": {
+      "device_name": "Apple M4 Pro",
+      "max_recommended_working_set_size": 40200896512,
+      "memory_size": 51539607552,
+      "architecture": "applegpu_g16s",
+      "max_buffer_length": 30150672384,
+      "resource_limit": 499000
+    },
+    "runtime_source_sha256": {
+      "src/monore_mlx/__init__.py": "b175b4b28280b020f3e0e833f8b3d5b9914625a6f298e48e7cc72821c9bc8529",
+      "src/monore_mlx/cli.py": "4f71cae942411597215004cf82c56074b75d9ba7c696cb0f48f15b95add027c0",
+      "src/monore_mlx/models/__init__.py": "b175b4b28280b020f3e0e833f8b3d5b9914625a6f298e48e7cc72821c9bc8529",
+      "src/monore_mlx/models/sana_sprint/dcae_mlx.py": "59e7eac3f04e652b12a682d2401b10d31b73a8eb6368efc1af0b443752e03c69",
+      "src/monore_mlx/models/sana_sprint/renderer.py": "dcf9f2f236a71952b2aed93d859a4e4aead1b69ace844f740d829c39d4e0a44b",
+      "src/monore_mlx/models/sana_sprint/convert.py": "7b0df592a599a68533306a5cbaefedd7261fe51d08e359b0834913c7e70d2a06",
+      "src/monore_mlx/models/sana_sprint/__init__.py": "b175b4b28280b020f3e0e833f8b3d5b9914625a6f298e48e7cc72821c9bc8529",
+      "src/monore_mlx/models/sana_sprint/text_encoder.py": "adf7aba801a7534afc52ffd84c0967766e46793a640f69c660b256d0dfb82b6b",
+      "src/monore_mlx/models/sana_sprint/cli.py": "a154c42c2e151ce3566539eea7a00ab79a610920569b0a2dba5856e8d222cc9a",
+      "src/monore_mlx/models/sana_sprint/pipeline.py": "44045b4772373965deed4ec1068276e1af2cef91cfc6249e0b040921ec3cab35",
+      "src/monore_mlx/models/sana_sprint/convert_gemma.py": "7a8298cdf6a68628f0f2100c8fff7208a4757ba037a0572558c72366170b8ec2",
+      "src/monore_mlx/models/sana_sprint/scheduler.py": "137d09ca3c9de596747ddd5601a5102cd2b62f6a6b67424c986f672bf9c32d3f",
+      "src/monore_mlx/models/sana_sprint/prompt.py": "7d712d4490f36db01c894ccef6a849b4e7a4ce012f2d3f4afecc2a128d822427",
+      "src/monore_mlx/models/sana_sprint/weights.py": "1d9dbcb0a14c7e4bf741a477c1e637cea91f0e0a40196622b1902e14a0c098f2",
+      "src/monore_mlx/models/sana_sprint/dit_mlx.py": "5b142536091b13c47b085f4d3043dad69b3d591d0a05c04d40b6210bfd5cc7a3"
+    },
+    "recipe_sha256": "cccfc125da021149578ab8f9dc2455a5192551181761f7c3d50989300c12839a",
+    "prompts_sha256": "35dc50b9b4c90ea086e45fb9cc0448c1c427e82502465a88ac5be0eb5cf1f52f"
+  }
+}

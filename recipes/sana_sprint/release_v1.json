@@ -1,0 +1,12 @@
+{
+  "repo_id": "nick-onedrop/Sana-Sprint-0.6B-MLX-DiT4bit-Gemma8bit",
+  "github_url": "https://github.com/nick-onedrop/mlx-ports.git",
+  "model_type": "sana_sprint",
+  "renderer": "mlx-fp16-dit-q4",
+  "text_encoder": "gemma-q8-e8",
+  "source_revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1",
+  "code_base_commit": null,
+  "model_card": "model_cards/sana_sprint/dit4-gemma8.md",
+  "repo_name": "Sana-Sprint-0.6B-MLX-DiT4bit-Gemma8bit",
+  "conversion_provenance": "Historical conversion Git history is private; retain original artifact conversion records and original source-file SHA-256 in docs/extraction.md."
+}

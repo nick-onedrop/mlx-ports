@@ -1,0 +1,13 @@
+{
+  "cases_passed": 6,
+  "tokenizer_vocab_size": 256000,
+  "reference": "Diffusers SanaSprintPipeline._get_gemma_prompt_embeds",
+  "covers": [
+    "default instruction",
+    "no instruction",
+    "case and whitespace",
+    "Korean/Japanese",
+    "truncation",
+    "padding and masks"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "source_revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1",
+  "resolution": 1024,
+  "steps": 2,
+  "guidance": 4.5,
+  "seeds": [
+    0,
+    42
+  ],
+  "group_size": 64,
+  "attention": "eager",
+  "warmups": 2,
+  "benchmark_runs": 10,
+  "prompts": "benchmarks/prompts/image_generation_v1.json",
+  "variants": [
+    {
+      "name": "fp16-gemma-bf16",
+      "dit": "mlx-fp16",
+      "gemma": "upstream"
+    },
+    {
+      "name": "dit-q4-gemma-bf16",
+      "dit": "mlx-fp16-dit-q4",
+      "gemma": "upstream"
+    },
+    {
+      "name": "dit-q4-gemma-q8",
+      "dit": "mlx-fp16-dit-q4",
+      "gemma": "gemma-q8-e8"
+    },
+    {
+      "name": "dit-q4-gemma-q4",
+      "dit": "mlx-fp16-dit-q4",
+      "gemma": "gemma-q4-e4"
+    }
+  ]
+}

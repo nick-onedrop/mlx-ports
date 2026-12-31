@@ -1,0 +1,5085 @@
+{
+  "environment": {
+    "os": "macOS-26.1-arm64-arm-64bit",
+    "python": "3.12.11",
+    "versions": {
+      "mlx": "0.32.5",
+      "numpy": "2.6.0",
+      "transformers": "5.24.1"
+    },
+    "cpu": "Apple M4 Pro",
+    "unified_memory_bytes": 51539607552,
+    "metal": {
+      "device_name": "Apple M4 Pro",
+      "max_recommended_working_set_size": 40200896512,
+      "memory_size": 51539607552,
+      "architecture": "applegpu_g16s",
+      "max_buffer_length": 30150672384,
+      "resource_limit": 499000
+    },
+    "runtime_source_sha256": {
+      "src/monore_mlx/__init__.py": "b175b4b28280b020f3e0e833f8b3d5b9914625a6f298e48e7cc72821c9bc8529",
+      "src/monore_mlx/cli.py": "4f71cae942411597215004cf82c56074b75d9ba7c696cb0f48f15b95add027c0",
+      "src/monore_mlx/models/__init__.py": "b175b4b28280b020f3e0e833f8b3d5b9914625a6f298e48e7cc72821c9bc8529",
+      "src/monore_mlx/models/sana_sprint/dcae_mlx.py": "59e7eac3f04e652b12a682d2401b10d31b73a8eb6368efc1af0b443752e03c69",
+      "src/monore_mlx/models/sana_sprint/renderer.py": "dcf9f2f236a71952b2aed93d859a4e4aead1b69ace844f740d829c39d4e0a44b",
+      "src/monore_mlx/models/sana_sprint/convert.py": "7b0df592a599a68533306a5cbaefedd7261fe51d08e359b0834913c7e70d2a06",
+      "src/monore_mlx/models/sana_sprint/__init__.py": "b175b4b28280b020f3e0e833f8b3d5b9914625a6f298e48e7cc72821c9bc8529",
+      "src/monore_mlx/models/sana_sprint/text_encoder.py": "adf7aba801a7534afc52ffd84c0967766e46793a640f69c660b256d0dfb82b6b",
+      "src/monore_mlx/models/sana_sprint/cli.py": "a154c42c2e151ce3566539eea7a00ab79a610920569b0a2dba5856e8d222cc9a",
+      "src/monore_mlx/models/sana_sprint/pipeline.py": "44045b4772373965deed4ec1068276e1af2cef91cfc6249e0b040921ec3cab35",
+      "src/monore_mlx/models/sana_sprint/convert_gemma.py": "7a8298cdf6a68628f0f2100c8fff7208a4757ba037a0572558c72366170b8ec2",
+      "src/monore_mlx/models/sana_sprint/scheduler.py": "137d09ca3c9de596747ddd5601a5102cd2b62f6a6b67424c986f672bf9c32d3f",
+      "src/monore_mlx/models/sana_sprint/prompt.py": "7d712d4490f36db01c894ccef6a849b4e7a4ce012f2d3f4afecc2a128d822427",
+      "src/monore_mlx/models/sana_sprint/weights.py": "1d9dbcb0a14c7e4bf741a477c1e637cea91f0e0a40196622b1902e14a0c098f2",
+      "src/monore_mlx/models/sana_sprint/dit_mlx.py": "5b142536091b13c47b085f4d3043dad69b3d591d0a05c04d40b6210bfd5cc7a3"
+    },
+    "recipe_sha256": "cccfc125da021149578ab8f9dc2455a5192551181761f7c3d50989300c12839a",
+    "prompts_sha256": "35dc50b9b4c90ea086e45fb9cc0448c1c427e82502465a88ac5be0eb5cf1f52f"
+  },
+  "recipe": {
+    "source_revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1",
+    "resolution": 1024,
+    "steps": 2,
+    "guidance": 4.5,
+    "seeds": [
+      0,
+      42
+    ],
+    "group_size": 64,
+    "attention": "eager",
+    "warmups": 2,
+    "benchmark_runs": 10,
+    "prompts": "benchmarks/prompts/image_generation_v1.json",
+    "variants": [
+      {
+        "name": "fp16-gemma-bf16",
+        "dit": "mlx-fp16",
+        "gemma": "upstream"
+      },
+      {
+        "name": "dit-q4-gemma-bf16",
+        "dit": "mlx-fp16-dit-q4",
+        "gemma": "upstream"
+      },
+      {
+        "name": "dit-q4-gemma-q8",
+        "dit": "mlx-fp16-dit-q4",
+        "gemma": "gemma-q8-e8"
+      },
+      {
+        "name": "dit-q4-gemma-q4",
+        "dit": "mlx-fp16-dit-q4",
+        "gemma": "gemma-q4-e4"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "fp16-gemma-bf16",
+      "artifact_metadata": {
+        "dit": {
+          "converted_at": "2026-12-30T16:51:48.339958+00:00",
+          "mlx_version": "0.32.5",
+          "python_version": "3.12.11",
+          "converter_sha256": "95098d5f73d6c7f0b41df9b4f51e55a6cc40cf0090c96939946b457c30da08ee",
+          "source": {
+            "repo": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+            "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1"
+          },
+          "dtype": "float16",
+          "quantization": null,
+          "weight_sha256": {
+            "transformer.safetensors": "9bb7ac9f00b7c4748a5f02658071cab116150bb52a4e4bab568456db4fe5b0b0",
+            "decoder.safetensors": "bcd5cff91fa602c196bf872138f04efa88b2a9d84e6b29bf39fe596866d0ae30"
+          }
+        },
+        "gemma": {
+          "source": {
+            "repo_id": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+            "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1",
+            "files": [
+              {
+                "path": ".gitattributes",
+                "size": 1580,
+                "sha256": null
+              },
+              {
+                "path": "LICENSE",
+                "size": 11358,
+                "sha256": null
+              },
+              {
+                "path": "README.md",
+                "size": 6543,
+                "sha256": null
+              },
+              {
+                "path": "model_index.json",
+                "size": 392,
+                "sha256": null
+              },
+              {
+                "path": "scheduler/scheduler_config.json",
+                "size": 160,
+                "sha256": null
+              },
+              {
+                "path": "text_encoder/config.json",
+                "size": 890,
+                "sha256": null
+              },
+              {
+                "path": "text_encoder/model-00001-of-00002.safetensors",
+                "size": 4988024144,
+                "sha256": "e909230aabafad02d097c7dc02f2ae062b4e6b0593477c1f07679d277e09ce71"
+              },
+              {
+                "path": "text_encoder/model-00002-of-00002.safetensors",
+                "size": 240691624,
+                "sha256": "48e14f6b7a917e54cabc4ff2047ac2bfe0dae663e771eed3a8acf4ea27dcac18"
+              },
+              {
+                "path": "text_encoder/model.safetensors.index.json",
+                "size": 22495,
+                "sha256": null
+              },
+              {
+                "path": "tokenizer/special_tokens_map.json",
+                "size": 636,
+                "sha256": null
+              },
+              {
+                "path": "tokenizer/tokenizer.json",
+                "size": 34362873,
+                "sha256": "5f7eee611703c5ce5d1eee32d9cdcfe465647b8aff0c1dfb3bed7ad7dbb05060"
+              },
+              {
+                "path": "tokenizer/tokenizer.model",
+                "size": 4241003,
+                "sha256": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2"
+              },
+              {
+                "path": "tokenizer/tokenizer_config.json",
+                "size": 46996,
+                "sha256": null
+              },
+              {
+                "path": "transformer/config.json",
+                "size": 648,
+                "sha256": null
+              },
+              {
+                "path": "transformer/diffusion_pytorch_model.safetensors",
+                "size": 1187078584,
+                "sha256": "9069dd697395b96a59d1f74837461f7aeb3d95e55b67fa85c9f31c9106b65e87"
+              },
+              {
+                "path": "vae/config.json",
+                "size": 1280,
+                "sha256": null
+              },
+              {
+                "path": "vae/diffusion_pytorch_model.safetensors",
+                "size": 1249044836,
+                "sha256": "dfd991d1b54ffabf22745c5885589d8f2a7bc59930d95d92bd741c4fc64454bb"
+              }
+            ]
+          },
+          "dtype": "bfloat16"
+        }
+      },
+      "model_weight_bytes": 6734277061,
+      "dit_decoder_bytes": 1505553101,
+      "gemma_bytes": 5228723960,
+      "load_seconds": 101.81417625001632,
+      "cold_encode_seconds": 0.36280970787629485,
+      "cold_render_seconds": 1.7387109999544919,
+      "cold_peak_mlx_allocator_bytes": 9822009054,
+      "warm_peak_mlx_allocator_bytes": 9822025440,
+      "benchmark_prompt_id": 0,
+      "benchmark_seconds": {
+        "text_encoding": {
+          "mean": 0.35280536257196216,
+          "median": 0.35409568750765175,
+          "p95": 0.3558252397342585
+        },
+        "denoising": {
+          "mean": 0.35693090823478996,
+          "median": 0.35507308307569474,
+          "p95": 0.3656206288258545
+        },
+        "decoding": {
+          "mean": 0.8153746792348102,
+          "median": 0.8134295624913648,
+          "p95": 0.8258770901011303
+        },
+        "total": {
+          "mean": 1.5252182169118895,
+          "median": 1.5207582919392735,
+          "p95": 1.5367511127260514
+        }
+      },
+      "benchmark_raw": [
+        {
+          "text_encoding": 0.35592395812273026,
+          "denoising": 0.35531458305194974,
+          "decoding": 0.8254630418960005,
+          "total": 1.5368515001609921
+        },
+        {
+          "text_encoding": 0.34030987485311925,
+          "denoising": 0.35401270794682205,
+          "decoding": 0.8140194579027593,
+          "total": 1.5084356251172721
+        },
+        {
+          "text_encoding": 0.3542442920152098,
+          "denoising": 0.3538476671092212,
+          "decoding": 0.8128396670799702,
+          "total": 1.5210430840961635
+        },
+        {
+          "text_encoding": 0.35321537498384714,
+          "denoising": 0.35483158309943974,
+          "decoding": 0.8120773748960346,
+          "total": 1.520222167018801
+        },
+        {
+          "text_encoding": 0.35037983395159245,
+          "denoising": 0.3547678329050541,
+          "decoding": 0.8152317500207573,
+          "total": 1.5204734997823834
+        },
+        {
+          "text_encoding": 0.3539470830000937,
+          "denoising": 0.37238116608932614,
+          "decoding": 0.8102039580699056,
+          "total": 1.5366284169722348
+        },
+        {
+          "text_encoding": 0.355422249995172,
+          "denoising": 0.3541966250631958,
+          "decoding": 0.8257920001633465,
+          "total": 1.535513750044629
+        },
+        {
+          "text_encoding": 0.35570458392612636,
+          "denoising": 0.35735774994827807,
+          "decoding": 0.8043757500126958,
+          "total": 1.5175322089344263
+        },
+        {
+          "text_encoding": 0.3554267918225378,
+          "denoising": 0.3557557091116905,
+          "decoding": 0.8077970831654966,
+          "total": 1.519077500095591
+        },
+        {
+          "text_encoding": 0.353479583049193,
+          "denoising": 0.3568434580229223,
+          "decoding": 0.8259467091411352,
+          "total": 1.5364044168964028
+        }
+      ],
+      "conditioning": [
+        {
+          "id": 0,
+          "vs_torch_fp32": {
+            "mae": 0.014964492054622172,
+            "max_abs": 0.4395027160644531,
+            "relative_max": 0.006496054712260066,
+            "cosine": 0.999951287143781
+          },
+          "vs_torch_bf16": {
+            "mae": 0.01782081066033779,
+            "max_abs": 0.5,
+            "relative_max": 0.007407407407407408,
+            "cosine": 0.9999277874878658
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        },
+        {
+          "id": 1,
+          "vs_torch_fp32": {
+            "mae": 0.015247831058956692,
+            "max_abs": 0.5094089508056641,
+            "relative_max": 0.007529301399956089,
+            "cosine": 0.9999479352715004
+          },
+          "vs_torch_bf16": {
+            "mae": 0.01715692539733869,
+            "max_abs": 0.5,
+            "relative_max": 0.007407407407407408,
+            "cosine": 0.9999338074678171
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002
+          }
+        },
+        {
+          "id": 2,
+          "vs_torch_fp32": {
+            "mae": 0.016258507161568625,
+            "max_abs": 0.5591449737548828,
+            "relative_max": 0.008264422969036372,
+            "cosine": 0.9999435364881814
+          },
+          "vs_torch_bf16": {
+            "mae": 0.0188998280024087,
+            "max_abs": 0.625,
+            "relative_max": 0.009259259259259259,
+            "cosine": 0.999921481224587
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        },
+        {
+          "id": 3,
+          "vs_torch_fp32": {
+            "mae": 0.015733092578282804,
+            "max_abs": 0.4281291961669922,
+            "relative_max": 0.006327948794311542,
+            "cosine": 0.9999533039260707
+          },
+          "vs_torch_bf16": {
+            "mae": 0.01864057109512464,
+            "max_abs": 0.75,
+            "relative_max": 0.011111111111111112,
+            "cosine": 0.9999290761536515
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        },
+        {
+          "id": 4,
+          "vs_torch_fp32": {
+            "mae": 0.015204427324581913,
+            "max_abs": 0.5814781188964844,
+            "relative_max": 0.008594517249307926,
+            "cosine": 0.9999454062610652
+          },
+          "vs_torch_bf16": {
+            "mae": 0.018439699481758807,
+            "max_abs": 0.53125,
+            "relative_max": 0.00787037037037037,
+            "cosine": 0.9999187917163175
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        },
+        {
+          "id": 5,
+          "vs_torch_fp32": {
+            "mae": 0.015392256080533778,
+            "max_abs": 0.4360847473144531,
+            "relative_max": 0.0064455355432237165,
+            "cosine": 0.9999606699506226
+          },
+          "vs_torch_bf16": {
+            "mae": 0.01857813246666439,
+            "max_abs": 0.5,
+            "relative_max": 0.007407407407407408,
+            "cosine": 0.9999403015569315
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002
+          }
+        },
+        {
+          "id": 6,
+          "vs_torch_fp32": {
+            "mae": 0.01578169248295178,
+            "max_abs": 0.5090713500976562,
+            "relative_max": 0.007524311504353726,
+            "cosine": 0.9999540327991435
+          },
+          "vs_torch_bf16": {
+            "mae": 0.01869016049045419,
+            "max_abs": 0.5,
+            "relative_max": 0.007407407407407408,
+            "cosine": 0.99993020209173
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        },
+        {
+          "id": 7,
+          "vs_torch_fp32": {
+            "mae": 0.016721132537139718,
+            "max_abs": 0.7403326034545898,
+            "relative_max": 0.010942460470723635,
+            "cosine": 0.9999412582835653
+          },
+          "vs_torch_bf16": {
+            "mae": 0.018510257695905037,
+            "max_abs": 0.75,
+            "relative_max": 0.011111111111111112,
+            "cosine": 0.9999249205736098
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002
+          }
+        },
+        {
+          "id": 8,
+          "vs_torch_fp32": {
+            "mae": 0.01595676547808298,
+            "max_abs": 0.6949501037597656,
+            "relative_max": 0.010271686001713366,
+            "cosine": 0.9999502689544157
+          },
+          "vs_torch_bf16": {
+            "mae": 0.018907531606729585,
+            "max_abs": 0.75,
+            "relative_max": 0.011111111111111112,
+            "cosine": 0.9999277661213648
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        },
+        {
+          "id": 9,
+          "vs_torch_fp32": {
+            "mae": 0.016349698815618003,
+            "max_abs": 0.5994911193847656,
+            "relative_max": 0.008860757780769585,
+            "cosine": 0.999954421669162
+          },
+          "vs_torch_bf16": {
+            "mae": 0.019190206768966857,
+            "max_abs": 0.5,
+            "relative_max": 0.007407407407407408,
+            "cosine": 0.9999340698797259
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": 0,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.045824326418284045,
+            "max_abs": 1.2409436106681824,
+            "relative_max": 0.2939399565377973,
+            "cosine": 0.9956013699664601
+          },
+          "decoder_same_latent": {
+            "mae": 0.0012829351988448885,
+            "max_abs": 0.12255135178565979,
+            "relative_max": 0.08135298753062899,
+            "cosine": 0.9999886413385309
+          },
+          "decoded_end_to_end": {
+            "mae": 0.036920800124475184,
+            "max_abs": 1.8973388671875,
+            "relative_max": 1.2595061821402447,
+            "cosine": 0.9877960169465818
+          },
+          "image_vs_upstream": {
+            "mae": 4.705101331075032,
+            "max_abs": 239.0,
+            "relative_max": 0.9372549019607843,
+            "cosine": 0.9953471182014693,
+            "psnr_db": 28.279791021611373
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 0,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.014926162190235459,
+            "max_abs": 0.4672768712043762,
+            "relative_max": 0.13154648741436042,
+            "cosine": 0.9995429255271479
+          },
+          "decoder_same_latent": {
+            "mae": 0.0011310359609883653,
+            "max_abs": 0.0839458703994751,
+            "relative_max": 0.053496184481913796,
+            "cosine": 0.9999907665775647
+          },
+          "decoded_end_to_end": {
+            "mae": 0.01077700524513899,
+            "max_abs": 0.9468477368354797,
+            "relative_max": 0.6033976533329282,
+            "cosine": 0.9987916770561819
+          },
+          "image_vs_upstream": {
+            "mae": 1.3731142679850261,
+            "max_abs": 121.0,
+            "relative_max": 0.4745098039215686,
+            "cosine": 0.9996202577306571,
+            "psnr_db": 38.38831879467116
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 0.9999999999999998,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 1,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.029715873793939807,
+            "max_abs": 1.547966182231903,
+            "relative_max": 0.2969794222536391,
+            "cosine": 0.9980601603923802
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008992309258358441,
+            "max_abs": 0.06638409197330475,
+            "relative_max": 0.04689523065329007,
+            "cosine": 0.999995656202557
+          },
+          "decoded_end_to_end": {
+            "mae": 0.015633496075190045,
+            "max_abs": 1.0163467526435852,
+            "relative_max": 0.7179704349667038,
+            "cosine": 0.9980195553011142
+          },
+          "image_vs_upstream": {
+            "mae": 1.9903732935587566,
+            "max_abs": 130.0,
+            "relative_max": 0.5098039215686274,
+            "cosine": 0.9993742080224177,
+            "psnr_db": 35.71275804357906
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 1,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.016632929484757142,
+            "max_abs": 0.39525166153907776,
+            "relative_max": 0.09732629094861521,
+            "cosine": 0.9995566640755067
+          },
+          "decoder_same_latent": {
+            "mae": 0.000866105150200247,
+            "max_abs": 0.061555877327919006,
+            "relative_max": 0.03995305342495558,
+            "cosine": 0.9999956196387225
+          },
+          "decoded_end_to_end": {
+            "mae": 0.010324211804682348,
+            "max_abs": 0.9293785393238068,
+            "relative_max": 0.6032163303563222,
+            "cosine": 0.9990273224247592
+          },
+          "image_vs_upstream": {
+            "mae": 1.315286636352539,
+            "max_abs": 119.0,
+            "relative_max": 0.4666666666666667,
+            "cosine": 0.9997466573270195,
+            "psnr_db": 39.3725209629144
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 2,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.025475720849662764,
+            "max_abs": 0.8332227170467377,
+            "relative_max": 0.1434939013264152,
+            "cosine": 0.9980055163861814
+          },
+          "decoder_same_latent": {
+            "mae": 0.0005420089477379264,
+            "max_abs": 0.03927534818649292,
+            "relative_max": 0.032650630802907095,
+            "cosine": 0.9999988078920278
+          },
+          "decoded_end_to_end": {
+            "mae": 0.019143344209999375,
+            "max_abs": 0.8144680261611938,
+            "relative_max": 0.677088709607089,
+            "cosine": 0.9982951347476532
+          },
+          "image_vs_upstream": {
+            "mae": 2.4398555755615234,
+            "max_abs": 104.0,
+            "relative_max": 0.4388185654008439,
+            "cosine": 0.9984271099476878,
+            "psnr_db": 35.48072337905059
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 2,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.0466918244767669,
+            "max_abs": 2.366277754306793,
+            "relative_max": 0.43873075862154326,
+            "cosine": 0.991792831554718
+          },
+          "decoder_same_latent": {
+            "mae": 0.0006068937091547507,
+            "max_abs": 0.04323127865791321,
+            "relative_max": 0.03440109131019452,
+            "cosine": 0.999998843960583
+          },
+          "decoded_end_to_end": {
+            "mae": 0.02301350489235776,
+            "max_abs": 2.224456787109375,
+            "relative_max": 1.7701012652079944,
+            "cosine": 0.9950074329864557
+          },
+          "image_vs_upstream": {
+            "mae": 2.9350274403889975,
+            "max_abs": 251.0,
+            "relative_max": 0.984313725490196,
+            "cosine": 0.9921455914781957,
+            "psnr_db": 29.057790001703495
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 3,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.04795513535480467,
+            "max_abs": 2.9793505668640137,
+            "relative_max": 0.4905993757729227,
+            "cosine": 0.9939575688304306
+          },
+          "decoder_same_latent": {
+            "mae": 0.00122019832560701,
+            "max_abs": 0.06609168648719788,
+            "relative_max": 0.04867475598850314,
+            "cosine": 0.9999922937595147
+          },
+          "decoded_end_to_end": {
+            "mae": 0.03478617854695051,
+            "max_abs": 1.7387913465499878,
+            "relative_max": 1.2805732310165139,
+            "cosine": 0.9880018856515398
+          },
+          "image_vs_upstream": {
+            "mae": 4.433848698933919,
+            "max_abs": 222.0,
+            "relative_max": 0.8705882352941177,
+            "cosine": 0.9971779214858705,
+            "psnr_db": 26.86453914180838
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 3,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.019861608377333084,
+            "max_abs": 0.5228825807571411,
+            "relative_max": 0.10048327653970716,
+            "cosine": 0.9994452980715023
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008184460602777369,
+            "max_abs": 0.15640641748905182,
+            "relative_max": 0.11509404058176156,
+            "cosine": 0.9999961297421708
+          },
+          "decoded_end_to_end": {
+            "mae": 0.011811143145412947,
+            "max_abs": 1.4659358859062195,
+            "relative_max": 1.078731212257075,
+            "cosine": 0.9987976529666898
+          },
+          "image_vs_upstream": {
+            "mae": 1.5051488876342773,
+            "max_abs": 187.0,
+            "relative_max": 0.7333333333333333,
+            "cosine": 0.9997504010370992,
+            "psnr_db": 37.23576246377264
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 4,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.05095633496958385,
+            "max_abs": 2.5292680263519287,
+            "relative_max": 0.47446532681494236,
+            "cosine": 0.9937873140114052
+          },
+          "decoder_same_latent": {
+            "mae": 0.000669393925449957,
+            "max_abs": 0.02538318932056427,
+            "relative_max": 0.022759072354267877,
+            "cosine": 0.9999988424391332
+          },
+          "decoded_end_to_end": {
+            "mae": 0.022710144251245217,
+            "max_abs": 1.882036805152893,
+            "relative_max": 1.687471628601384,
+            "cosine": 0.9943471155135294
+          },
+          "image_vs_upstream": {
+            "mae": 2.8921531041463218,
+            "max_abs": 240.0,
+            "relative_max": 0.9411764705882353,
+            "cosine": 0.9974651896564396,
+            "psnr_db": 29.67759561438589
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 4,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.02481824384776843,
+            "max_abs": 1.7664206624031067,
+            "relative_max": 0.32796665994110247,
+            "cosine": 0.9990068132910099
+          },
+          "decoder_same_latent": {
+            "mae": 0.00084955007503044,
+            "max_abs": 0.03840839862823486,
+            "relative_max": 0.034585189831947964,
+            "cosine": 0.9999977717564865
+          },
+          "decoded_end_to_end": {
+            "mae": 0.012529717973024898,
+            "max_abs": 1.4751045107841492,
+            "relative_max": 1.3282711945696422,
+            "cosine": 0.9987149878355269
+          },
+          "image_vs_upstream": {
+            "mae": 1.5963592529296875,
+            "max_abs": 188.0,
+            "relative_max": 0.7372549019607844,
+            "cosine": 0.9995971661137107,
+            "psnr_db": 36.36354202506891
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 0.9999999999999999,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 5,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.02031514070604601,
+            "max_abs": 1.1535583436489105,
+            "relative_max": 0.2516173340527985,
+            "cosine": 0.9992551153704062
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008574513613907042,
+            "max_abs": 0.08833341300487518,
+            "relative_max": 0.06134357988617327,
+            "cosine": 0.9999966155225029
+          },
+          "decoded_end_to_end": {
+            "mae": 0.010408210774273674,
+            "max_abs": 1.5611495971679688,
+            "relative_max": 1.0841481356873994,
+            "cosine": 0.9986869955160227
+          },
+          "image_vs_upstream": {
+            "mae": 1.325809160868327,
+            "max_abs": 199.0,
+            "relative_max": 0.7803921568627451,
+            "cosine": 0.9989937389969459,
+            "psnr_db": 36.13724643250578
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 5,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.10767237228902715,
+            "max_abs": 2.141986668109894,
+            "relative_max": 0.4902850587792424,
+            "cosine": 0.9785717908567164
+          },
+          "decoder_same_latent": {
+            "mae": 0.000944056736079483,
+            "max_abs": 0.12387040257453918,
+            "relative_max": 0.07257796506689485,
+            "cosine": 0.9999948016400785
+          },
+          "decoded_end_to_end": {
+            "mae": 0.05286882551833801,
+            "max_abs": 2.3128668069839478,
+            "relative_max": 1.3551515360632636,
+            "cosine": 0.9754196174620726
+          },
+          "image_vs_upstream": {
+            "mae": 6.734165509541829,
+            "max_abs": 251.0,
+            "relative_max": 0.984313725490196,
+            "cosine": 0.9840846036997475,
+            "psnr_db": 23.804689657064024
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 0.9999999999999999,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 6,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.03979262725532884,
+            "max_abs": 1.6948393881320953,
+            "relative_max": 0.3544227675170414,
+            "cosine": 0.9950755368773199
+          },
+          "decoder_same_latent": {
+            "mae": 0.0007896116503548489,
+            "max_abs": 0.09386198222637177,
+            "relative_max": 0.05501597994925126,
+            "cosine": 0.9999962954861776
+          },
+          "decoded_end_to_end": {
+            "mae": 0.027493859724698495,
+            "max_abs": 1.9868144989013672,
+            "relative_max": 1.1645454745545336,
+            "cosine": 0.9910357982956655
+          },
+          "image_vs_upstream": {
+            "mae": 3.4977973302205405,
+            "max_abs": 222.0,
+            "relative_max": 0.8705882352941177,
+            "cosine": 0.9944337141991159,
+            "psnr_db": 27.492938774263177
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 6,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.03132537175781991,
+            "max_abs": 1.9710199981927872,
+            "relative_max": 0.34042957091180964,
+            "cosine": 0.9970336244070321
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008687728012572263,
+            "max_abs": 0.1150660514831543,
+            "relative_max": 0.06656889145503225,
+            "cosine": 0.9999951688471496
+          },
+          "decoded_end_to_end": {
+            "mae": 0.017912193895105306,
+            "max_abs": 1.8653768301010132,
+            "relative_max": 1.079172059222923,
+            "cosine": 0.9959690160643789
+          },
+          "image_vs_upstream": {
+            "mae": 2.2810614903767905,
+            "max_abs": 238.0,
+            "relative_max": 0.9333333333333333,
+            "cosine": 0.9978757919209104,
+            "psnr_db": 31.586972267064773
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 7,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.1013615824504086,
+            "max_abs": 2.661350727081299,
+            "relative_max": 0.5598080351071039,
+            "cosine": 0.9817652046701268
+          },
+          "decoder_same_latent": {
+            "mae": 0.0007258003846552322,
+            "max_abs": 0.07028263807296753,
+            "relative_max": 0.042972324316854375,
+            "cosine": 0.9999965428925709
+          },
+          "decoded_end_to_end": {
+            "mae": 0.049722286718867435,
+            "max_abs": 2.29282283782959,
+            "relative_max": 1.4018814502382753,
+            "cosine": 0.9747446592522622
+          },
+          "image_vs_upstream": {
+            "mae": 6.33696715037028,
+            "max_abs": 247.0,
+            "relative_max": 0.9686274509803922,
+            "cosine": 0.990029959807382,
+            "psnr_db": 23.53379145528748
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 0.9999999999999998,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 7,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.03333950627652271,
+            "max_abs": 1.6440764665603638,
+            "relative_max": 0.29532757378546315,
+            "cosine": 0.9970990669395257
+          },
+          "decoder_same_latent": {
+            "mae": 0.0006280398777321894,
+            "max_abs": 0.11540165543556213,
+            "relative_max": 0.08589404056949587,
+            "cosine": 0.9999982682289643
+          },
+          "decoded_end_to_end": {
+            "mae": 0.016559560415498182,
+            "max_abs": 2.265427827835083,
+            "relative_max": 1.6861694835910277,
+            "cosine": 0.9964063256997591
+          },
+          "image_vs_upstream": {
+            "mae": 2.110412915547689,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9976991343481185,
+            "psnr_db": 30.65853013110886
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 8,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.0374679550162611,
+            "max_abs": 0.7494007349014282,
+            "relative_max": 0.11895966108309713,
+            "cosine": 0.9984398122388761
+          },
+          "decoder_same_latent": {
+            "mae": 0.000845952125607378,
+            "max_abs": 0.07299643754959106,
+            "relative_max": 0.05536759766029417,
+            "cosine": 0.9999967388134132
+          },
+          "decoded_end_to_end": {
+            "mae": 0.020289159051524026,
+            "max_abs": 1.4779344201087952,
+            "relative_max": 1.12100920384357,
+            "cosine": 0.997198969899883
+          },
+          "image_vs_upstream": {
+            "mae": 2.5845212936401367,
+            "max_abs": 189.0,
+            "relative_max": 0.7411764705882353,
+            "cosine": 0.998711993165576,
+            "psnr_db": 33.30231593074822
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 8,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.045403910240437995,
+            "max_abs": 0.7673130035400391,
+            "relative_max": 0.12326753511581046,
+            "cosine": 0.9978941843618514
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008996968674758558,
+            "max_abs": 0.08627238869667053,
+            "relative_max": 0.051374935063035886,
+            "cosine": 0.9999966612283375
+          },
+          "decoded_end_to_end": {
+            "mae": 0.02237185359613414,
+            "max_abs": 1.3536027073860168,
+            "relative_max": 0.8060661382358357,
+            "cosine": 0.9973771789492883
+          },
+          "image_vs_upstream": {
+            "mae": 2.845966339111328,
+            "max_abs": 173.0,
+            "relative_max": 0.6784313725490196,
+            "cosine": 0.9980269478701745,
+            "psnr_db": 32.43533800071641
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 0.9999999999999999,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 9,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.01696862858537429,
+            "max_abs": 0.6689278185367584,
+            "relative_max": 0.15372808267177032,
+            "cosine": 0.9994599408224756
+          },
+          "decoder_same_latent": {
+            "mae": 0.0012766261603337121,
+            "max_abs": 0.15434741973876953,
+            "relative_max": 0.09284895393615929,
+            "cosine": 0.999984694837616
+          },
+          "decoded_end_to_end": {
+            "mae": 0.012304326550425756,
+            "max_abs": 1.564984679222107,
+            "relative_max": 0.9414293458084265,
+            "cosine": 0.9976626234547924
+          },
+          "image_vs_upstream": {
+            "mae": 1.5674753189086914,
+            "max_abs": 200.0,
+            "relative_max": 0.7843137254901961,
+            "cosine": 0.9995921803095567,
+            "psnr_db": 35.33932041177009
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        },
+        {
+          "id": 9,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.024540712654065544,
+            "max_abs": 1.6754915714263916,
+            "relative_max": 0.3927220207003424,
+            "cosine": 0.9973292124820544
+          },
+          "decoder_same_latent": {
+            "mae": 0.0012790905209906962,
+            "max_abs": 0.08510977774858475,
+            "relative_max": 0.06157504621022669,
+            "cosine": 0.9999866643514674
+          },
+          "decoded_end_to_end": {
+            "mae": 0.01464829332144287,
+            "max_abs": 1.7413374781608582,
+            "relative_max": 1.2598192419452936,
+            "cosine": 0.9931331182358195
+          },
+          "image_vs_upstream": {
+            "mae": 1.867221196492513,
+            "max_abs": 222.0,
+            "relative_max": 0.8705882352941177,
+            "cosine": 0.9988693413092516,
+            "psnr_db": 31.756094738861236
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          },
+          "image_vs_dit_q4_gemma_bf16": null
+        }
+      ]
+    },
+    {
+      "name": "dit-q4-gemma-bf16",
+      "artifact_metadata": {
+        "dit": {
+          "converted_at": "2026-12-30T16:22:40.585367+00:00",
+          "mlx_version": "0.32.4",
+          "python_version": "3.12.11",
+          "converter_sha256": "f4d677b540716c69528751cbce67bea5c2ca764877aaf2e361b41c4550eb76ba",
+          "source": {
+            "repo": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+            "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1"
+          },
+          "dtype": "float16",
+          "quantization": {
+            "bits": 4,
+            "group_size": 64,
+            "scope": "transformer_blocks Linear",
+            "device": "cpu"
+          },
+          "weight_sha256": {
+            "transformer.safetensors": "a382c36f1e1e80524b35688d38e5dbdae44c30e63e06c31c2846a100b8d218fc",
+            "decoder.safetensors": "bcd5cff91fa602c196bf872138f04efa88b2a9d84e6b29bf39fe596866d0ae30"
+          }
+        },
+        "gemma": {
+          "source": {
+            "repo_id": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+            "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1",
+            "files": [
+              {
+                "path": ".gitattributes",
+                "size": 1580,
+                "sha256": null
+              },
+              {
+                "path": "LICENSE",
+                "size": 11358,
+                "sha256": null
+              },
+              {
+                "path": "README.md",
+                "size": 6543,
+                "sha256": null
+              },
+              {
+                "path": "model_index.json",
+                "size": 392,
+                "sha256": null
+              },
+              {
+                "path": "scheduler/scheduler_config.json",
+                "size": 160,
+                "sha256": null
+              },
+              {
+                "path": "text_encoder/config.json",
+                "size": 890,
+                "sha256": null
+              },
+              {
+                "path": "text_encoder/model-00001-of-00002.safetensors",
+                "size": 4988024144,
+                "sha256": "e909230aabafad02d097c7dc02f2ae062b4e6b0593477c1f07679d277e09ce71"
+              },
+              {
+                "path": "text_encoder/model-00002-of-00002.safetensors",
+                "size": 240691624,
+                "sha256": "48e14f6b7a917e54cabc4ff2047ac2bfe0dae663e771eed3a8acf4ea27dcac18"
+              },
+              {
+                "path": "text_encoder/model.safetensors.index.json",
+                "size": 22495,
+                "sha256": null
+              },
+              {
+                "path": "tokenizer/special_tokens_map.json",
+                "size": 636,
+                "sha256": null
+              },
+              {
+                "path": "tokenizer/tokenizer.json",
+                "size": 34362873,
+                "sha256": "5f7eee611703c5ce5d1eee32d9cdcfe465647b8aff0c1dfb3bed7ad7dbb05060"
+              },
+              {
+                "path": "tokenizer/tokenizer.model",
+                "size": 4241003,
+                "sha256": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2"
+              },
+              {
+                "path": "tokenizer/tokenizer_config.json",
+                "size": 46996,
+                "sha256": null
+              },
+              {
+                "path": "transformer/config.json",
+                "size": 648,
+                "sha256": null
+              },
+              {
+                "path": "transformer/diffusion_pytorch_model.safetensors",
+                "size": 1187078584,
+                "sha256": "9069dd697395b96a59d1f74837461f7aeb3d95e55b67fa85c9f31c9106b65e87"
+              },
+              {
+                "path": "vae/config.json",
+                "size": 1280,
+                "sha256": null
+              },
+              {
+                "path": "vae/diffusion_pytorch_model.safetensors",
+                "size": 1249044836,
+                "sha256": "dfd991d1b54ffabf22745c5885589d8f2a7bc59930d95d92bd741c4fc64454bb"
+              }
+            ]
+          },
+          "dtype": "bfloat16"
+        }
+      },
+      "model_weight_bytes": 5906392968,
+      "dit_decoder_bytes": 677669008,
+      "gemma_bytes": 5228723960,
+      "load_seconds": 97.36371608288027,
+      "cold_encode_seconds": 0.36338895792141557,
+      "cold_render_seconds": 1.4276042501442134,
+      "cold_peak_mlx_allocator_bytes": 9000842976,
+      "warm_peak_mlx_allocator_bytes": 9000859360,
+      "benchmark_prompt_id": 0,
+      "benchmark_seconds": {
+        "text_encoding": {
+          "mean": 0.3565205293009058,
+          "median": 0.3581540419254452,
+          "p95": 0.36724546903278676
+        },
+        "denoising": {
+          "mean": 0.38277917488012464,
+          "median": 0.3818867494119331,
+          "p95": 0.38912218471523374
+        },
+        "decoding": {
+          "mean": 0.8383107250323519,
+          "median": 0.8348402499686927,
+          "p95": 0.8497729248832911
+        },
+        "total": {
+          "mean": 1.577723433333449,
+          "median": 1.5726051250239834,
+          "p95": 1.5963866663048976
+        }
+      },
+      "benchmark_raw": [
+        {
+          "text_encoding": 0.3725441249553114,
+          "denoising": 0.38179216580465436,
+          "decoding": 0.848671458195895,
+          "total": 1.6031565410085022
+        },
+        {
+          "text_encoding": 0.34479637490585446,
+          "denoising": 0.3913492909632623,
+          "decoding": 0.8506741249002516,
+          "total": 1.5869978331029415
+        },
+        {
+          "text_encoding": 0.35480858315713704,
+          "denoising": 0.3816231668461114,
+          "decoding": 0.8316712500527501,
+          "total": 1.5682054171338677
+        },
+        {
+          "text_encoding": 0.35852679214440286,
+          "denoising": 0.38640016596764326,
+          "decoding": 0.8279491250868887,
+          "total": 1.5729756250511855
+        },
+        {
+          "text_encoding": 0.36003941716626287,
+          "denoising": 0.38208491704426706,
+          "decoding": 0.8294061662163585,
+          "total": 1.5716262499336153
+        },
+        {
+          "text_encoding": 0.3437234158627689,
+          "denoising": 0.3819813330192119,
+          "decoding": 0.8464395839255303,
+          "total": 1.5722346249967813
+        },
+        {
+          "text_encoding": 0.3536891669500619,
+          "denoising": 0.3801030421163887,
+          "decoding": 0.8309309999458492,
+          "total": 1.564830084098503
+        },
+        {
+          "text_encoding": 0.3584044589661062,
+          "denoising": 0.3796988751273602,
+          "decoding": 0.8333725829143077,
+          "total": 1.5715835830196738
+        },
+        {
+          "text_encoding": 0.3607693340163678,
+          "denoising": 0.3803395419381559,
+          "decoding": 0.8363079170230776,
+          "total": 1.5775119999889284
+        },
+        {
+          "text_encoding": 0.3579036248847842,
+          "denoising": 0.3824192499741912,
+          "decoding": 0.8476840420626104,
+          "total": 1.5881123750004917
+        }
+      ],
+      "conditioning": [
+        {
+          "id": 0,
+          "vs_torch_fp32": {
+            "mae": 0.014964492054622172,
+            "max_abs": 0.4395027160644531,
+            "relative_max": 0.006496054712260066,
+            "cosine": 0.999951287143781
+          },
+          "vs_torch_bf16": {
+            "mae": 0.01782081066033779,
+            "max_abs": 0.5,
+            "relative_max": 0.007407407407407408,
+            "cosine": 0.9999277874878658
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        },
+        {
+          "id": 1,
+          "vs_torch_fp32": {
+            "mae": 0.015247831058956692,
+            "max_abs": 0.5094089508056641,
+            "relative_max": 0.007529301399956089,
+            "cosine": 0.9999479352715004
+          },
+          "vs_torch_bf16": {
+            "mae": 0.01715692539733869,
+            "max_abs": 0.5,
+            "relative_max": 0.007407407407407408,
+            "cosine": 0.9999338074678171
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002
+          }
+        },
+        {
+          "id": 2,
+          "vs_torch_fp32": {
+            "mae": 0.016258507161568625,
+            "max_abs": 0.5591449737548828,
+            "relative_max": 0.008264422969036372,
+            "cosine": 0.9999435364881814
+          },
+          "vs_torch_bf16": {
+            "mae": 0.0188998280024087,
+            "max_abs": 0.625,
+            "relative_max": 0.009259259259259259,
+            "cosine": 0.999921481224587
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        },
+        {
+          "id": 3,
+          "vs_torch_fp32": {
+            "mae": 0.015733092578282804,
+            "max_abs": 0.4281291961669922,
+            "relative_max": 0.006327948794311542,
+            "cosine": 0.9999533039260707
+          },
+          "vs_torch_bf16": {
+            "mae": 0.01864057109512464,
+            "max_abs": 0.75,
+            "relative_max": 0.011111111111111112,
+            "cosine": 0.9999290761536515
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        },
+        {
+          "id": 4,
+          "vs_torch_fp32": {
+            "mae": 0.015204427324581913,
+            "max_abs": 0.5814781188964844,
+            "relative_max": 0.008594517249307926,
+            "cosine": 0.9999454062610652
+          },
+          "vs_torch_bf16": {
+            "mae": 0.018439699481758807,
+            "max_abs": 0.53125,
+            "relative_max": 0.00787037037037037,
+            "cosine": 0.9999187917163175
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        },
+        {
+          "id": 5,
+          "vs_torch_fp32": {
+            "mae": 0.015392256080533778,
+            "max_abs": 0.4360847473144531,
+            "relative_max": 0.0064455355432237165,
+            "cosine": 0.9999606699506226
+          },
+          "vs_torch_bf16": {
+            "mae": 0.01857813246666439,
+            "max_abs": 0.5,
+            "relative_max": 0.007407407407407408,
+            "cosine": 0.9999403015569315
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002
+          }
+        },
+        {
+          "id": 6,
+          "vs_torch_fp32": {
+            "mae": 0.01578169248295178,
+            "max_abs": 0.5090713500976562,
+            "relative_max": 0.007524311504353726,
+            "cosine": 0.9999540327991435
+          },
+          "vs_torch_bf16": {
+            "mae": 0.01869016049045419,
+            "max_abs": 0.5,
+            "relative_max": 0.007407407407407408,
+            "cosine": 0.99993020209173
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        },
+        {
+          "id": 7,
+          "vs_torch_fp32": {
+            "mae": 0.016721132537139718,
+            "max_abs": 0.7403326034545898,
+            "relative_max": 0.010942460470723635,
+            "cosine": 0.9999412582835653
+          },
+          "vs_torch_bf16": {
+            "mae": 0.018510257695905037,
+            "max_abs": 0.75,
+            "relative_max": 0.011111111111111112,
+            "cosine": 0.9999249205736098
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002
+          }
+        },
+        {
+          "id": 8,
+          "vs_torch_fp32": {
+            "mae": 0.01595676547808298,
+            "max_abs": 0.6949501037597656,
+            "relative_max": 0.010271686001713366,
+            "cosine": 0.9999502689544157
+          },
+          "vs_torch_bf16": {
+            "mae": 0.018907531606729585,
+            "max_abs": 0.75,
+            "relative_max": 0.011111111111111112,
+            "cosine": 0.9999277661213648
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        },
+        {
+          "id": 9,
+          "vs_torch_fp32": {
+            "mae": 0.016349698815618003,
+            "max_abs": 0.5994911193847656,
+            "relative_max": 0.008860757780769585,
+            "cosine": 0.999954421669162
+          },
+          "vs_torch_bf16": {
+            "mae": 0.019190206768966857,
+            "max_abs": 0.5,
+            "relative_max": 0.007407407407407408,
+            "cosine": 0.9999340698797259
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": 0,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.3183581758848,
+            "max_abs": 4.528592109680176,
+            "relative_max": 1.0726790133357127,
+            "cosine": 0.8379130747589005
+          },
+          "decoder_same_latent": {
+            "mae": 0.0012829351988448885,
+            "max_abs": 0.12255135178565979,
+            "relative_max": 0.08135298753062899,
+            "cosine": 0.9999886413385309
+          },
+          "decoded_end_to_end": {
+            "mae": 0.2325595260436081,
+            "max_abs": 2.078152656555176,
+            "relative_max": 1.3795353922424831,
+            "cosine": 0.7514303740275359
+          },
+          "image_vs_upstream": {
+            "mae": 29.648127873738606,
+            "max_abs": 246.0,
+            "relative_max": 0.9647058823529412,
+            "cosine": 0.885808634901918,
+            "psnr_db": 14.637228367643152
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 28.842162132263184,
+            "max_abs": 246.0,
+            "relative_max": 0.9647058823529412,
+            "cosine": 0.8912791152821696,
+            "psnr_db": 14.835149721658656
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 0.9999999999999999,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 0,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.34020919218452406,
+            "max_abs": 4.5277005434036255,
+            "relative_max": 1.2746256860813783,
+            "cosine": 0.8272002965967193
+          },
+          "decoder_same_latent": {
+            "mae": 0.0011310359609883653,
+            "max_abs": 0.0839458703994751,
+            "relative_max": 0.053496184481913796,
+            "cosine": 0.9999907665775647
+          },
+          "decoded_end_to_end": {
+            "mae": 0.21710413785341645,
+            "max_abs": 2.1181893944740295,
+            "relative_max": 1.3498585466465602,
+            "cosine": 0.7460858460756316
+          },
+          "image_vs_upstream": {
+            "mae": 27.676687240600586,
+            "max_abs": 246.0,
+            "relative_max": 0.9647058823529412,
+            "cosine": 0.9142597743047554,
+            "psnr_db": 15.03555582489678
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 27.539859135945637,
+            "max_abs": 246.0,
+            "relative_max": 0.9647058823529412,
+            "cosine": 0.9145713653764572,
+            "psnr_db": 15.057672515793172
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 0.9999999999999999,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 1,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.30445247400896136,
+            "max_abs": 3.313773036003113,
+            "relative_max": 0.6357518743031941,
+            "cosine": 0.8895367283383175
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008992309258358441,
+            "max_abs": 0.06638409197330475,
+            "relative_max": 0.04689523065329007,
+            "cosine": 0.999995656202557
+          },
+          "decoded_end_to_end": {
+            "mae": 0.15533094370209266,
+            "max_abs": 1.6717005968093872,
+            "relative_max": 1.180927278513413,
+            "cosine": 0.904699689303099
+          },
+          "image_vs_upstream": {
+            "mae": 19.792752901713055,
+            "max_abs": 213.0,
+            "relative_max": 0.8352941176470589,
+            "cosine": 0.9693499380624128,
+            "psnr_db": 18.872630231639548
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 19.724152247111004,
+            "max_abs": 215.0,
+            "relative_max": 0.8431372549019608,
+            "cosine": 0.9698012261767666,
+            "psnr_db": 18.938814681401762
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 1,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.3021185519430283,
+            "max_abs": 3.6122963428497314,
+            "relative_max": 0.889487481185585,
+            "cosine": 0.8905299767131212
+          },
+          "decoder_same_latent": {
+            "mae": 0.000866105150200247,
+            "max_abs": 0.061555877327919006,
+            "relative_max": 0.03995305342495558,
+            "cosine": 0.9999956196387225
+          },
+          "decoded_end_to_end": {
+            "mae": 0.1738992575126278,
+            "max_abs": 1.9098711013793945,
+            "relative_max": 1.2396083925779915,
+            "cosine": 0.8574182686355326
+          },
+          "image_vs_upstream": {
+            "mae": 22.16226641337077,
+            "max_abs": 240.0,
+            "relative_max": 0.9411764705882353,
+            "cosine": 0.961425215072895,
+            "psnr_db": 17.58679771133449
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 21.97527821858724,
+            "max_abs": 240.0,
+            "relative_max": 0.9411764705882353,
+            "cosine": 0.9617162163355519,
+            "psnr_db": 17.622915471740313
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 2,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.11867561406981153,
+            "max_abs": 3.691324472427368,
+            "relative_max": 0.6357034425173541,
+            "cosine": 0.9704714927078564
+          },
+          "decoder_same_latent": {
+            "mae": 0.0005420089477379264,
+            "max_abs": 0.03927534818649292,
+            "relative_max": 0.032650630802907095,
+            "cosine": 0.9999988078920278
+          },
+          "decoded_end_to_end": {
+            "mae": 0.04820236294191712,
+            "max_abs": 1.2229540646076202,
+            "relative_max": 1.0166739060546455,
+            "cosine": 0.9924821383509247
+          },
+          "image_vs_upstream": {
+            "mae": 6.144865989685059,
+            "max_abs": 156.0,
+            "relative_max": 0.6582278481012658,
+            "cosine": 0.9929048574818362,
+            "psnr_db": 28.45205317231288
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 5.74785582224528,
+            "max_abs": 162.0,
+            "relative_max": 0.7012987012987013,
+            "cosine": 0.9941617553002918,
+            "psnr_db": 29.043568100387674
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 2,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.18496048659817887,
+            "max_abs": 3.858163356781006,
+            "relative_max": 0.7153407639173153,
+            "cosine": 0.9456583911004343
+          },
+          "decoder_same_latent": {
+            "mae": 0.0006068937091547507,
+            "max_abs": 0.04323127865791321,
+            "relative_max": 0.03440109131019452,
+            "cosine": 0.999998843960583
+          },
+          "decoded_end_to_end": {
+            "mae": 0.08402639749008038,
+            "max_abs": 1.920936942100525,
+            "relative_max": 1.528576743455402,
+            "cosine": 0.9764284963991074
+          },
+          "image_vs_upstream": {
+            "mae": 10.71345043182373,
+            "max_abs": 240.0,
+            "relative_max": 0.9411764705882353,
+            "cosine": 0.9600456043021588,
+            "psnr_db": 22.060733939927957
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 11.380361874898275,
+            "max_abs": 220.0,
+            "relative_max": 0.8627450980392157,
+            "cosine": 0.9549415447137243,
+            "psnr_db": 21.547979634867307
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 3,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.2479726279727288,
+            "max_abs": 5.453961968421936,
+            "relative_max": 0.8980850951062953,
+            "cosine": 0.9129161375721392
+          },
+          "decoder_same_latent": {
+            "mae": 0.00122019832560701,
+            "max_abs": 0.06609168648719788,
+            "relative_max": 0.04867475598850314,
+            "cosine": 0.9999922937595147
+          },
+          "decoded_end_to_end": {
+            "mae": 0.18059606172990927,
+            "max_abs": 2.2679789066314697,
+            "relative_max": 1.6703056879739693,
+            "cosine": 0.8580506030954791
+          },
+          "image_vs_upstream": {
+            "mae": 23.02360439300537,
+            "max_abs": 251.0,
+            "relative_max": 0.984313725490196,
+            "cosine": 0.9651604355913319,
+            "psnr_db": 16.01707839257077
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 23.472243309020996,
+            "max_abs": 252.0,
+            "relative_max": 0.9882352941176471,
+            "cosine": 0.9629104417074036,
+            "psnr_db": 15.737026320620938
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 3,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.3075611308319566,
+            "max_abs": 5.8443028926849365,
+            "relative_max": 1.123110092704022,
+            "cosine": 0.8773349277130945
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008184460602777369,
+            "max_abs": 0.15640641748905182,
+            "relative_max": 0.11509404058176156,
+            "cosine": 0.9999961297421708
+          },
+          "decoded_end_to_end": {
+            "mae": 0.19460791216787499,
+            "max_abs": 2.2710148096084595,
+            "relative_max": 1.6711607800693582,
+            "cosine": 0.81509298957142
+          },
+          "image_vs_upstream": {
+            "mae": 24.811084747314453,
+            "max_abs": 250.0,
+            "relative_max": 0.9803921568627451,
+            "cosine": 0.9622886111318995,
+            "psnr_db": 15.497602787284666
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 24.70238971710205,
+            "max_abs": 245.0,
+            "relative_max": 0.9607843137254902,
+            "cosine": 0.9624151342285058,
+            "psnr_db": 15.511183302885698
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 4,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.32325795707266636,
+            "max_abs": 7.92644739151001,
+            "relative_max": 1.486922071093684,
+            "cosine": 0.8716128995909526
+          },
+          "decoder_same_latent": {
+            "mae": 0.000669393925449957,
+            "max_abs": 0.02538318932056427,
+            "relative_max": 0.022759072354267877,
+            "cosine": 0.9999988424391332
+          },
+          "decoded_end_to_end": {
+            "mae": 0.15890520823835533,
+            "max_abs": 1.9820582270622253,
+            "relative_max": 1.777152824666333,
+            "cosine": 0.8638711490023215
+          },
+          "image_vs_upstream": {
+            "mae": 20.243043263753254,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9374773167653414,
+            "psnr_db": 15.637442157334075
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 19.883824984232586,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9383860374425439,
+            "psnr_db": 15.688333003352845
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 4,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.3061309974251074,
+            "max_abs": 6.06509256362915,
+            "relative_max": 1.1260897206789673,
+            "cosine": 0.8938819540537689
+          },
+          "decoder_same_latent": {
+            "mae": 0.00084955007503044,
+            "max_abs": 0.03840839862823486,
+            "relative_max": 0.034585189831947964,
+            "cosine": 0.9999977717564865
+          },
+          "decoded_end_to_end": {
+            "mae": 0.14563724554678795,
+            "max_abs": 2.069521903991699,
+            "relative_max": 1.8635197109808967,
+            "cosine": 0.8933400877410793
+          },
+          "image_vs_upstream": {
+            "mae": 18.55961513519287,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9672633903708807,
+            "psnr_db": 17.310015574856497
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 18.62700875600179,
+            "max_abs": 254.0,
+            "relative_max": 0.996078431372549,
+            "cosine": 0.9673328041656798,
+            "psnr_db": 17.311590834064013
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 5,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.21810335780500267,
+            "max_abs": 3.7571208477020264,
+            "relative_max": 0.8195135830084178,
+            "cosine": 0.9478473467928616
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008574513613907042,
+            "max_abs": 0.08833341300487518,
+            "relative_max": 0.06134357988617327,
+            "cosine": 0.9999966155225029
+          },
+          "decoded_end_to_end": {
+            "mae": 0.10098130934798777,
+            "max_abs": 2.1146585941314697,
+            "relative_max": 1.4685352234032583,
+            "cosine": 0.9542723487400067
+          },
+          "image_vs_upstream": {
+            "mae": 12.872905413309732,
+            "max_abs": 250.0,
+            "relative_max": 0.9803921568627451,
+            "cosine": 0.9668366682107616,
+            "psnr_db": 20.831323597822067
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 12.981435139973959,
+            "max_abs": 250.0,
+            "relative_max": 0.9803921568627451,
+            "cosine": 0.9663154857174193,
+            "psnr_db": 20.761947818077694
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 5,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.2659302172564786,
+            "max_abs": 3.2546874284744263,
+            "relative_max": 0.7449741125539897,
+            "cosine": 0.9248111048109059
+          },
+          "decoder_same_latent": {
+            "mae": 0.000944056736079483,
+            "max_abs": 0.12387040257453918,
+            "relative_max": 0.07257796506689485,
+            "cosine": 0.9999948016400785
+          },
+          "decoded_end_to_end": {
+            "mae": 0.12153697203505391,
+            "max_abs": 2.160970687866211,
+            "relative_max": 1.266152784158101,
+            "cosine": 0.9324010036952342
+          },
+          "image_vs_upstream": {
+            "mae": 15.490462303161621,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9562219523270165,
+            "psnr_db": 19.485765730183633
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 15.795254389444986,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.953662735018626,
+            "psnr_db": 19.21110295946911
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 0.9999999999999999,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 6,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.2469952925116914,
+            "max_abs": 4.459414839744568,
+            "relative_max": 0.9325474496735311,
+            "cosine": 0.921580190617492
+          },
+          "decoder_same_latent": {
+            "mae": 0.0007896116503548489,
+            "max_abs": 0.09386198222637177,
+            "relative_max": 0.05501597994925126,
+            "cosine": 0.9999962954861776
+          },
+          "decoded_end_to_end": {
+            "mae": 0.14054833614182793,
+            "max_abs": 2.2895818948745728,
+            "relative_max": 1.3420086453831257,
+            "cosine": 0.9236089539705674
+          },
+          "image_vs_upstream": {
+            "mae": 17.90896479288737,
+            "max_abs": 240.0,
+            "relative_max": 0.9411764705882353,
+            "cosine": 0.9500662773786541,
+            "psnr_db": 18.07045045056048
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 17.745256106058758,
+            "max_abs": 241.0,
+            "relative_max": 0.9450980392156862,
+            "cosine": 0.9501201863018289,
+            "psnr_db": 18.083504819644943
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 0.9999999999999999,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 6,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.2988147818341442,
+            "max_abs": 4.482239723205566,
+            "relative_max": 0.7741610674137316,
+            "cosine": 0.8887227874027778
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008687728012572263,
+            "max_abs": 0.1150660514831543,
+            "relative_max": 0.06656889145503225,
+            "cosine": 0.9999951688471496
+          },
+          "decoded_end_to_end": {
+            "mae": 0.15310522422198947,
+            "max_abs": 2.5998117923736572,
+            "relative_max": 1.5040629862524815,
+            "cosine": 0.9123257051558841
+          },
+          "image_vs_upstream": {
+            "mae": 19.51186688741048,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9536255219375122,
+            "psnr_db": 18.083939416480472
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 19.436898867289226,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9535569509040467,
+            "psnr_db": 18.0761067949757
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 7,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.33083629726972674,
+            "max_abs": 3.7214288115501404,
+            "relative_max": 0.7827926359294953,
+            "cosine": 0.8792267096503987
+          },
+          "decoder_same_latent": {
+            "mae": 0.0007258003846552322,
+            "max_abs": 0.07028263807296753,
+            "relative_max": 0.042972324316854375,
+            "cosine": 0.9999965428925709
+          },
+          "decoded_end_to_end": {
+            "mae": 0.1634890663502119,
+            "max_abs": 2.395558476448059,
+            "relative_max": 1.4646962406709931,
+            "cosine": 0.882940821134066
+          },
+          "image_vs_upstream": {
+            "mae": 20.841246604919434,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.951814205405175,
+            "psnr_db": 16.82088601847822
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 19.99635378519694,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9552625474607106,
+            "psnr_db": 17.074502628072338
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 7,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.25551373018727475,
+            "max_abs": 3.7253190875053406,
+            "relative_max": 0.6691838670931023,
+            "cosine": 0.9281646824613008
+          },
+          "decoder_same_latent": {
+            "mae": 0.0006280398777321894,
+            "max_abs": 0.11540165543556213,
+            "relative_max": 0.08589404056949587,
+            "cosine": 0.9999982682289643
+          },
+          "decoded_end_to_end": {
+            "mae": 0.10990927879270891,
+            "max_abs": 2.102873682975769,
+            "relative_max": 1.5651796047146198,
+            "cosine": 0.9564047514600523
+          },
+          "image_vs_upstream": {
+            "mae": 14.010409990946451,
+            "max_abs": 245.0,
+            "relative_max": 0.9607843137254902,
+            "cosine": 0.9709612109064255,
+            "psnr_db": 19.701471781451215
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 14.199756622314453,
+            "max_abs": 244.0,
+            "relative_max": 0.9568627450980393,
+            "cosine": 0.9700502939122263,
+            "psnr_db": 19.568950674716753
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 8,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.3832494678714191,
+            "max_abs": 3.9278167486190796,
+            "relative_max": 0.6235005217518206,
+            "cosine": 0.8716830333173153
+          },
+          "decoder_same_latent": {
+            "mae": 0.000845952125607378,
+            "max_abs": 0.07299643754959106,
+            "relative_max": 0.05536759766029417,
+            "cosine": 0.9999967388134132
+          },
+          "decoded_end_to_end": {
+            "mae": 0.2058501840167665,
+            "max_abs": 1.9803513288497925,
+            "relative_max": 1.5020910510501821,
+            "cosine": 0.8685699533556583
+          },
+          "image_vs_upstream": {
+            "mae": 26.241623242696125,
+            "max_abs": 248.0,
+            "relative_max": 0.9725490196078431,
+            "cosine": 0.939317276513562,
+            "psnr_db": 16.557858163991742
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 26.08374849955241,
+            "max_abs": 247.0,
+            "relative_max": 0.9686274509803922,
+            "cosine": 0.9396364684872882,
+            "psnr_db": 16.602993408709256
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 0.9999999999999999,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 8,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.3957162099589766,
+            "max_abs": 4.068765938282013,
+            "relative_max": 0.6536403604021815,
+            "cosine": 0.8765436469387656
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008996968674758558,
+            "max_abs": 0.08627238869667053,
+            "relative_max": 0.051374935063035886,
+            "cosine": 0.9999966612283375
+          },
+          "decoded_end_to_end": {
+            "mae": 0.19895252868948443,
+            "max_abs": 2.8558290004730225,
+            "relative_max": 1.700637152476322,
+            "cosine": 0.8901378173073219
+          },
+          "image_vs_upstream": {
+            "mae": 25.349202156066895,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.911093212305679,
+            "psnr_db": 16.08251263167222
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 25.348159472147625,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9112901479801443,
+            "psnr_db": 16.101085530303042
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0000000000000002,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 9,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.4583736261910403,
+            "max_abs": 5.809286832809448,
+            "relative_max": 1.335047671438833,
+            "cosine": 0.7496221638889401
+          },
+          "decoder_same_latent": {
+            "mae": 0.0012766261603337121,
+            "max_abs": 0.15434741973876953,
+            "relative_max": 0.09284895393615929,
+            "cosine": 0.999984694837616
+          },
+          "decoded_end_to_end": {
+            "mae": 0.3251752758673359,
+            "max_abs": 2.236814260482788,
+            "relative_max": 1.3455739304668357,
+            "cosine": 0.41177286004006414
+          },
+          "image_vs_upstream": {
+            "mae": 41.455820083618164,
+            "max_abs": 243.0,
+            "relative_max": 0.9529411764705882,
+            "cosine": 0.9040505337275463,
+            "psnr_db": 11.779990230589918
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 41.26522668202718,
+            "max_abs": 243.0,
+            "relative_max": 0.9529411764705882,
+            "cosine": 0.9042572277343938,
+            "psnr_db": 11.791325886044095
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 0.9999999999999999,
+            "psnr_db": 99.0
+          }
+        },
+        {
+          "id": 9,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.2929500990201639,
+            "max_abs": 6.039022922515869,
+            "relative_max": 1.4154993827674482,
+            "cosine": 0.8749397239747986
+          },
+          "decoder_same_latent": {
+            "mae": 0.0012790905209906962,
+            "max_abs": 0.08510977774858475,
+            "relative_max": 0.06157504621022669,
+            "cosine": 0.9999866643514674
+          },
+          "decoded_end_to_end": {
+            "mae": 0.1549792880986163,
+            "max_abs": 1.9564720392227173,
+            "relative_max": 1.4154643498191781,
+            "cosine": 0.8232062951494802
+          },
+          "image_vs_upstream": {
+            "mae": 19.757734298706055,
+            "max_abs": 250.0,
+            "relative_max": 0.9803921568627451,
+            "cosine": 0.9705142887798984,
+            "psnr_db": 17.61772509280556
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 19.876540501912434,
+            "max_abs": 248.0,
+            "relative_max": 0.9725490196078431,
+            "cosine": 0.9703130752007793,
+            "psnr_db": 17.583885307515896
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_max": 0.0,
+            "cosine": 1.0,
+            "psnr_db": 99.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "dit-q4-gemma-q8",
+      "artifact_metadata": {
+        "dit": {
+          "converted_at": "2026-12-30T16:22:40.585367+00:00",
+          "mlx_version": "0.32.4",
+          "python_version": "3.12.11",
+          "converter_sha256": "f4d677b540716c69528751cbce67bea5c2ca764877aaf2e361b41c4550eb76ba",
+          "source": {
+            "repo": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+            "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1"
+          },
+          "dtype": "float16",
+          "quantization": {
+            "bits": 4,
+            "group_size": 64,
+            "scope": "transformer_blocks Linear",
+            "device": "cpu"
+          },
+          "weight_sha256": {
+            "transformer.safetensors": "a382c36f1e1e80524b35688d38e5dbdae44c30e63e06c31c2846a100b8d218fc",
+            "decoder.safetensors": "bcd5cff91fa602c196bf872138f04efa88b2a9d84e6b29bf39fe596866d0ae30"
+          }
+        },
+        "gemma": {
+          "bits": 8,
+          "embed_bits": 8,
+          "group_size": 64,
+          "mode": "affine",
+          "device": "cpu",
+          "dtype": "bfloat16",
+          "vocab_size": 256000,
+          "source": {
+            "repo": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+            "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1"
+          },
+          "mlx_version": "0.32.5",
+          "converted_at": "2026-12-30T17:03:54.747514+00:00",
+          "weight_sha256": "53c29dd10d6f8480344a8ba3fc15e4c2d54e2ca702b9c2f97b1464f278f82af3"
+        }
+      },
+      "model_weight_bytes": 3455708687,
+      "dit_decoder_bytes": 677669008,
+      "gemma_bytes": 2778039679,
+      "load_seconds": 58.62659616698511,
+      "cold_encode_seconds": 0.4173177918419242,
+      "cold_render_seconds": 1.2255326251033694,
+      "cold_peak_mlx_allocator_bytes": 6552254176,
+      "warm_peak_mlx_allocator_bytes": 6552270560,
+      "benchmark_prompt_id": 0,
+      "benchmark_seconds": {
+        "text_encoding": {
+          "mean": 0.3596223291009665,
+          "median": 0.35811393754556775,
+          "p95": 0.3691476623294875
+        },
+        "denoising": {
+          "mean": 0.38257015417329965,
+          "median": 0.3780236670281738,
+          "p95": 0.39554830885026604
+        },
+        "decoding": {
+          "mean": 0.8168155292747542,
+          "median": 0.811711291433312,
+          "p95": 0.8434709333698265
+        },
+        "total": {
+          "mean": 1.559122516773641,
+          "median": 1.5526811251183972,
+          "p95": 1.6022241958067753
+        }
+      },
+      "benchmark_raw": [
+        {
+          "text_encoding": 0.3604272089432925,
+          "denoising": 0.3758272919803858,
+          "decoding": 0.8389011670369655,
+          "total": 1.5753024171572179
+        },
+        {
+          "text_encoding": 0.355800666147843,
+          "denoising": 0.37583129201084375,
+          "decoding": 0.8166995421051979,
+          "total": 1.5484387502074242
+        },
+        {
+          "text_encoding": 0.35502150002866983,
+          "denoising": 0.37568558286875486,
+          "decoding": 0.8007478339131922,
+          "total": 1.531565124867484
+        },
+        {
+          "text_encoding": 0.35399958305060863,
+          "denoising": 0.3741850829683244,
+          "decoding": 0.8035627917852253,
+          "total": 1.531867834040895
+        },
+        {
+          "text_encoding": 0.3553496249951422,
+          "denoising": 0.37567245797254145,
+          "decoding": 0.8027757499366999,
+          "total": 1.533918125089258
+        },
+        {
+          "text_encoding": 0.3539684999268502,
+          "denoising": 0.38021604204550385,
+          "decoding": 0.8083346670027822,
+          "total": 1.5426242081448436
+        },
+        {
+          "text_encoding": 0.36046475009061396,
+          "denoising": 0.38518274994567037,
+          "decoding": 0.8111788330134004,
+          "total": 1.5569235000293702
+        },
+        {
+          "text_encoding": 0.3633766248822212,
+          "denoising": 0.3921015409287065,
+          "decoding": 0.8122437498532236,
+          "total": 1.5678253748919815
+        },
+        {
+          "text_encoding": 0.3713098750449717,
+          "denoising": 0.39501416706480086,
+          "decoding": 0.8265011250041425,
+          "total": 1.5929371251259
+        },
+        {
+          "text_encoding": 0.36650495789945126,
+          "denoising": 0.3959853339474648,
+          "decoding": 0.8472098330967128,
+          "total": 1.6098227081820369
+        }
+      ],
+      "conditioning": [
+        {
+          "id": 0,
+          "vs_torch_fp32": {
+            "mae": 0.029080219852767042,
+            "max_abs": 0.9251976013183594,
+            "relative_max": 0.013674851185525897,
+            "cosine": 0.9998339467114112
+          },
+          "vs_torch_bf16": {
+            "mae": 0.031860927804413006,
+            "max_abs": 1.125,
+            "relative_max": 0.016666666666666666,
+            "cosine": 0.9997843983583476
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.03102978293457602,
+            "max_abs": 1.0,
+            "relative_max": 0.014814814814814815,
+            "cosine": 0.9998008193736048
+          }
+        },
+        {
+          "id": 1,
+          "vs_torch_fp32": {
+            "mae": 0.029214470812288736,
+            "max_abs": 0.5626974105834961,
+            "relative_max": 0.008316929638863494,
+            "cosine": 0.9998289968349162
+          },
+          "vs_torch_bf16": {
+            "mae": 0.03127907057879148,
+            "max_abs": 0.828125,
+            "relative_max": 0.012268518518518519,
+            "cosine": 0.9997940426513208
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.030421931434560706,
+            "max_abs": 0.65625,
+            "relative_max": 0.009722222222222222,
+            "cosine": 0.999807915479434
+          }
+        },
+        {
+          "id": 2,
+          "vs_torch_fp32": {
+            "mae": 0.029317328666174355,
+            "max_abs": 0.8716449737548828,
+            "relative_max": 0.012883318423788395,
+            "cosine": 0.9998381812750765
+          },
+          "vs_torch_bf16": {
+            "mae": 0.03161132945506661,
+            "max_abs": 1.0,
+            "relative_max": 0.014814814814814815,
+            "cosine": 0.9998023477302072
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.03078575940043838,
+            "max_abs": 1.0,
+            "relative_max": 0.014814814814814815,
+            "cosine": 0.9998247287792545
+          }
+        },
+        {
+          "id": 3,
+          "vs_torch_fp32": {
+            "mae": 0.027847029026796494,
+            "max_abs": 0.6162567138671875,
+            "relative_max": 0.009108561070853022,
+            "cosine": 0.9998580329955861
+          },
+          "vs_torch_bf16": {
+            "mae": 0.030804541375901964,
+            "max_abs": 0.75,
+            "relative_max": 0.011111111111111112,
+            "cosine": 0.9998167541831157
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.03018140544493993,
+            "max_abs": 0.75,
+            "relative_max": 0.011111111111111112,
+            "cosine": 0.9998291958106672
+          }
+        },
+        {
+          "id": 4,
+          "vs_torch_fp32": {
+            "mae": 0.02996136221277868,
+            "max_abs": 0.8175974488258362,
+            "relative_max": 0.01208447084863521,
+            "cosine": 0.9998107984663088
+          },
+          "vs_torch_bf16": {
+            "mae": 0.03182209493523395,
+            "max_abs": 1.0,
+            "relative_max": 0.014814814814814815,
+            "cosine": 0.9997831939903868
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.03096793930011767,
+            "max_abs": 0.859375,
+            "relative_max": 0.01273148148148148,
+            "cosine": 0.9997962821260393
+          }
+        },
+        {
+          "id": 5,
+          "vs_torch_fp32": {
+            "mae": 0.02996921219417797,
+            "max_abs": 0.9607505798339844,
+            "relative_max": 0.014200340756305791,
+            "cosine": 0.9998485977073142
+          },
+          "vs_torch_bf16": {
+            "mae": 0.03239960318046903,
+            "max_abs": 1.0,
+            "relative_max": 0.014814814814814815,
+            "cosine": 0.9998095943492065
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.03149406647398358,
+            "max_abs": 1.0,
+            "relative_max": 0.014814814814814815,
+            "cosine": 0.9998304337035678
+          }
+        },
+        {
+          "id": 6,
+          "vs_torch_fp32": {
+            "mae": 0.028840450147035717,
+            "max_abs": 1.0357170104980469,
+            "relative_max": 0.015308379495036098,
+            "cosine": 0.9998438280423106
+          },
+          "vs_torch_bf16": {
+            "mae": 0.031316484782903914,
+            "max_abs": 1.0,
+            "relative_max": 0.014814814814814815,
+            "cosine": 0.9998146274004406
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.03051482971816782,
+            "max_abs": 1.0,
+            "relative_max": 0.014814814814814815,
+            "cosine": 0.9998250291488017
+          }
+        },
+        {
+          "id": 7,
+          "vs_torch_fp32": {
+            "mae": 0.02993793333586492,
+            "max_abs": 0.8604984283447266,
+            "relative_max": 0.01271856729440869,
+            "cosine": 0.9998274110113751
+          },
+          "vs_torch_bf16": {
+            "mae": 0.03195310979046755,
+            "max_abs": 0.8125,
+            "relative_max": 0.012037037037037037,
+            "cosine": 0.9997973687393662
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.03152730535819299,
+            "max_abs": 0.8125,
+            "relative_max": 0.012037037037037037,
+            "cosine": 0.9998154604594184
+          }
+        },
+        {
+          "id": 8,
+          "vs_torch_fp32": {
+            "mae": 0.029666823548050534,
+            "max_abs": 0.6769447326660156,
+            "relative_max": 0.010005558236254021,
+            "cosine": 0.9998401741978745
+          },
+          "vs_torch_bf16": {
+            "mae": 0.0315615294708146,
+            "max_abs": 0.671875,
+            "relative_max": 0.009953703703703704,
+            "cosine": 0.9998167383285327
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.030430884862487965,
+            "max_abs": 1.0,
+            "relative_max": 0.014814814814814815,
+            "cosine": 0.9998242917747313
+          }
+        },
+        {
+          "id": 9,
+          "vs_torch_fp32": {
+            "mae": 0.031015377559914972,
+            "max_abs": 0.6981539726257324,
+            "relative_max": 0.0103190406748098,
+            "cosine": 0.9998424260197066
+          },
+          "vs_torch_bf16": {
+            "mae": 0.033764683892802586,
+            "max_abs": 0.859375,
+            "relative_max": 0.01273148148148148,
+            "cosine": 0.9998052813690143
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.03362863309799679,
+            "max_abs": 0.75,
+            "relative_max": 0.011111111111111112,
+            "cosine": 0.9998152090166119
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": 0,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.32276525401745104,
+            "max_abs": 4.645580530166626,
+            "relative_max": 1.1003898383382258,
+            "cosine": 0.8335491621696619
+          },
+          "decoder_same_latent": {
+            "mae": 0.0012829351988448885,
+            "max_abs": 0.12255135178565979,
+            "relative_max": 0.08135298753062899,
+            "cosine": 0.9999886413385309
+          },
+          "decoded_end_to_end": {
+            "mae": 0.2377407002800412,
+            "max_abs": 2.052762031555176,
+            "relative_max": 1.3626803908987803,
+            "cosine": 0.7445421552170848
+          },
+          "image_vs_upstream": {
+            "mae": 30.30813471476237,
+            "max_abs": 242.0,
+            "relative_max": 0.9490196078431372,
+            "cosine": 0.8806586330506012,
+            "psnr_db": 14.457459835456397
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 29.50055472056071,
+            "max_abs": 240.0,
+            "relative_max": 0.9411764705882353,
+            "cosine": 0.8862329222207628,
+            "psnr_db": 14.649765527570008
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 6.031903584798177,
+            "max_abs": 206.0,
+            "relative_max": 0.807843137254902,
+            "cosine": 0.9908231286123347,
+            "psnr_db": 26.369472776237387
+          }
+        },
+        {
+          "id": 0,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.3346636585334224,
+            "max_abs": 4.4780513048172,
+            "relative_max": 1.2606485702827552,
+            "cosine": 0.8314678500906494
+          },
+          "decoder_same_latent": {
+            "mae": 0.0011310359609883653,
+            "max_abs": 0.0839458703994751,
+            "relative_max": 0.053496184481913796,
+            "cosine": 0.9999907665775647
+          },
+          "decoded_end_to_end": {
+            "mae": 0.21522977048807512,
+            "max_abs": 2.2441895604133606,
+            "relative_max": 1.4301546718730413,
+            "cosine": 0.7470798753130946
+          },
+          "image_vs_upstream": {
+            "mae": 27.43764082590739,
+            "max_abs": 249.0,
+            "relative_max": 0.9764705882352941,
+            "cosine": 0.914841523765911,
+            "psnr_db": 15.067124326793298
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 27.300707181294758,
+            "max_abs": 248.0,
+            "relative_max": 0.9725490196078431,
+            "cosine": 0.9151618123399933,
+            "psnr_db": 15.089912965065386
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 3.5712238947550454,
+            "max_abs": 186.0,
+            "relative_max": 0.7294117647058823,
+            "cosine": 0.9973309015585726,
+            "psnr_db": 30.553342067704033
+          }
+        },
+        {
+          "id": 1,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.3047797027522279,
+            "max_abs": 3.408615469932556,
+            "relative_max": 0.653947524542067,
+            "cosine": 0.8897311255253927
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008992309258358441,
+            "max_abs": 0.06638409197330475,
+            "relative_max": 0.04689523065329007,
+            "cosine": 0.999995656202557
+          },
+          "decoded_end_to_end": {
+            "mae": 0.15552118106078186,
+            "max_abs": 1.667293667793274,
+            "relative_max": 1.177814123741839,
+            "cosine": 0.9044202166412809
+          },
+          "image_vs_upstream": {
+            "mae": 19.817234992980957,
+            "max_abs": 213.0,
+            "relative_max": 0.8352941176470589,
+            "cosine": 0.9692709822001032,
+            "psnr_db": 18.860322759014736
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 19.765478134155273,
+            "max_abs": 211.0,
+            "relative_max": 0.8274509803921568,
+            "cosine": 0.969684044853236,
+            "psnr_db": 18.920899584720356
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 1.9243214925130208,
+            "max_abs": 104.0,
+            "relative_max": 0.40784313725490196,
+            "cosine": 0.999537288157217,
+            "psnr_db": 37.20308205353271
+          }
+        },
+        {
+          "id": 1,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.3020531482778024,
+            "max_abs": 3.5479342937469482,
+            "relative_max": 0.8736390480818895,
+            "cosine": 0.8906491900571024
+          },
+          "decoder_same_latent": {
+            "mae": 0.000866105150200247,
+            "max_abs": 0.061555877327919006,
+            "relative_max": 0.03995305342495558,
+            "cosine": 0.9999956196387225
+          },
+          "decoded_end_to_end": {
+            "mae": 0.1716538937712266,
+            "max_abs": 1.886203646659851,
+            "relative_max": 1.2242469498711426,
+            "cosine": 0.8588602902311858
+          },
+          "image_vs_upstream": {
+            "mae": 21.876954396565754,
+            "max_abs": 241.0,
+            "relative_max": 0.9450980392156862,
+            "cosine": 0.9622325712311893,
+            "psnr_db": 17.663825456649466
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 21.70182736714681,
+            "max_abs": 241.0,
+            "relative_max": 0.9450980392156862,
+            "cosine": 0.9624876896018475,
+            "psnr_db": 17.696240523260126
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 2.820298512776693,
+            "max_abs": 161.0,
+            "relative_max": 0.6313725490196078,
+            "cosine": 0.9990385601317545,
+            "psnr_db": 33.6114879986562
+          }
+        },
+        {
+          "id": 2,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.1057943034345854,
+            "max_abs": 3.301658034324646,
+            "relative_max": 0.5685968259124792,
+            "cosine": 0.9774984846750397
+          },
+          "decoder_same_latent": {
+            "mae": 0.0005420089477379264,
+            "max_abs": 0.03927534818649292,
+            "relative_max": 0.032650630802907095,
+            "cosine": 0.9999988078920278
+          },
+          "decoded_end_to_end": {
+            "mae": 0.03729266596922787,
+            "max_abs": 1.2136767208576202,
+            "relative_max": 1.0089614059852743,
+            "cosine": 0.9945426839896141
+          },
+          "image_vs_upstream": {
+            "mae": 4.754102389017741,
+            "max_abs": 154.0,
+            "relative_max": 0.6497890295358649,
+            "cosine": 0.9949650922177674,
+            "psnr_db": 30.04757863451382
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 4.887224515279134,
+            "max_abs": 152.0,
+            "relative_max": 0.658008658008658,
+            "cosine": 0.9950041219161694,
+            "psnr_db": 29.971886834811748
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 2.3018919626871743,
+            "max_abs": 107.0,
+            "relative_max": 0.47345132743362833,
+            "cosine": 0.998862973866838,
+            "psnr_db": 36.96452544397917
+          }
+        },
+        {
+          "id": 2,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.17608455908783327,
+            "max_abs": 3.7442866265773773,
+            "relative_max": 0.6942269178607203,
+            "cosine": 0.9506799004558539
+          },
+          "decoder_same_latent": {
+            "mae": 0.0006068937091547507,
+            "max_abs": 0.04323127865791321,
+            "relative_max": 0.03440109131019452,
+            "cosine": 0.999998843960583
+          },
+          "decoded_end_to_end": {
+            "mae": 0.07858131735314011,
+            "max_abs": 2.143890380859375,
+            "relative_max": 1.7059909177007697,
+            "cosine": 0.9786688860134432
+          },
+          "image_vs_upstream": {
+            "mae": 10.019179026285807,
+            "max_abs": 241.0,
+            "relative_max": 0.9450980392156862,
+            "cosine": 0.964345362844398,
+            "psnr_db": 22.518049734153696
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 10.561908721923828,
+            "max_abs": 230.0,
+            "relative_max": 0.9019607843137255,
+            "cosine": 0.9600295419708197,
+            "psnr_db": 22.03397388854013
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 2.9345197677612305,
+            "max_abs": 123.0,
+            "relative_max": 0.4823529411764706,
+            "cosine": 0.9952690409502823,
+            "psnr_db": 31.832165982461586
+          }
+        },
+        {
+          "id": 3,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.24824805091834534,
+            "max_abs": 5.528180241584778,
+            "relative_max": 0.9103063620124453,
+            "cosine": 0.9130178752148176
+          },
+          "decoder_same_latent": {
+            "mae": 0.00122019832560701,
+            "max_abs": 0.06609168648719788,
+            "relative_max": 0.04867475598850314,
+            "cosine": 0.9999922937595147
+          },
+          "decoded_end_to_end": {
+            "mae": 0.18101617492497987,
+            "max_abs": 2.2650492191314697,
+            "relative_max": 1.668148051639289,
+            "cosine": 0.8579101405702623
+          },
+          "image_vs_upstream": {
+            "mae": 23.077069600423176,
+            "max_abs": 252.0,
+            "relative_max": 0.9882352941176471,
+            "cosine": 0.9650453885507194,
+            "psnr_db": 16.002546652635065
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 23.534517288208008,
+            "max_abs": 252.0,
+            "relative_max": 0.9882352941176471,
+            "cosine": 0.9627613435549975,
+            "psnr_db": 15.71941578623031
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 1.5288279851277669,
+            "max_abs": 237.0,
+            "relative_max": 0.9294117647058824,
+            "cosine": 0.9994456885520454,
+            "psnr_db": 34.103165557798114
+          }
+        },
+        {
+          "id": 3,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.3128311620194175,
+            "max_abs": 5.800732135772705,
+            "relative_max": 1.1147370227702014,
+            "cosine": 0.8740882438681209
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008184460602777369,
+            "max_abs": 0.15640641748905182,
+            "relative_max": 0.11509404058176156,
+            "cosine": 0.9999961297421708
+          },
+          "decoded_end_to_end": {
+            "mae": 0.1996321908821669,
+            "max_abs": 2.003405809402466,
+            "relative_max": 1.4742366280798196,
+            "cosine": 0.8090690315618224
+          },
+          "image_vs_upstream": {
+            "mae": 25.45179557800293,
+            "max_abs": 251.0,
+            "relative_max": 0.984313725490196,
+            "cosine": 0.9611355070438728,
+            "psnr_db": 15.363057823365203
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 25.3499968846639,
+            "max_abs": 245.0,
+            "relative_max": 0.9607843137254902,
+            "cosine": 0.9612496597750412,
+            "psnr_db": 15.374840096462563
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 2.713717778523763,
+            "max_abs": 176.0,
+            "relative_max": 0.6901960784313725,
+            "cosine": 0.9993329277476768,
+            "psnr_db": 33.46631596108978
+          }
+        },
+        {
+          "id": 4,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.32124696603146674,
+            "max_abs": 7.724487543106079,
+            "relative_max": 1.4490364281020722,
+            "cosine": 0.8736242303224714
+          },
+          "decoder_same_latent": {
+            "mae": 0.000669393925449957,
+            "max_abs": 0.02538318932056427,
+            "relative_max": 0.022759072354267877,
+            "cosine": 0.9999988424391332
+          },
+          "decoded_end_to_end": {
+            "mae": 0.1604694523124854,
+            "max_abs": 1.9838187098503113,
+            "relative_max": 1.7787313085458207,
+            "cosine": 0.8636980766599225
+          },
+          "image_vs_upstream": {
+            "mae": 20.442323366800945,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9378834068608763,
+            "psnr_db": 15.680047050738663
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 20.15293566385905,
+            "max_abs": 254.0,
+            "relative_max": 0.996078431372549,
+            "cosine": 0.938381642935979,
+            "psnr_db": 15.701769190901349
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 3.513821601867676,
+            "max_abs": 249.0,
+            "relative_max": 0.9764705882352941,
+            "cosine": 0.9965210151842965,
+            "psnr_db": 28.090033414417185
+          }
+        },
+        {
+          "id": 4,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.3052844769744141,
+            "max_abs": 6.639049053192139,
+            "relative_max": 1.2326547064946374,
+            "cosine": 0.8933654204557693
+          },
+          "decoder_same_latent": {
+            "mae": 0.00084955007503044,
+            "max_abs": 0.03840839862823486,
+            "relative_max": 0.034585189831947964,
+            "cosine": 0.9999977717564865
+          },
+          "decoded_end_to_end": {
+            "mae": 0.14557903510941853,
+            "max_abs": 2.0107921361923218,
+            "relative_max": 1.810635960533813,
+            "cosine": 0.8956721749886464
+          },
+          "image_vs_upstream": {
+            "mae": 18.552478154500324,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9678368028524161,
+            "psnr_db": 17.393390559031804
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 18.611689885457356,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9679500276105036,
+            "psnr_db": 17.400621357190573
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 3.5042568842569985,
+            "max_abs": 197.0,
+            "relative_max": 0.7725490196078432,
+            "cosine": 0.9987355550407503,
+            "psnr_db": 31.47915024582818
+          }
+        },
+        {
+          "id": 5,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.22253507469459421,
+            "max_abs": 4.013947665691376,
+            "relative_max": 0.8755333583509741,
+            "cosine": 0.9446267886576534
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008574513613907042,
+            "max_abs": 0.08833341300487518,
+            "relative_max": 0.06134357988617327,
+            "cosine": 0.9999966155225029
+          },
+          "decoded_end_to_end": {
+            "mae": 0.10355153859005262,
+            "max_abs": 2.0990335941314697,
+            "relative_max": 1.4576843641064647,
+            "cosine": 0.951355297768298
+          },
+          "image_vs_upstream": {
+            "mae": 13.200556119283041,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9648667195627575,
+            "psnr_db": 20.57781664048468
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 13.259822209676107,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.964535599306594,
+            "psnr_db": 20.53510294209975
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 4.593898773193359,
+            "max_abs": 235.0,
+            "relative_max": 0.9215686274509803,
+            "cosine": 0.9904274177310081,
+            "psnr_db": 26.158483967926554
+          }
+        },
+        {
+          "id": 5,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.2679373008758148,
+            "max_abs": 3.591375410556793,
+            "relative_max": 0.8220395254919608,
+            "cosine": 0.9221479963066841
+          },
+          "decoder_same_latent": {
+            "mae": 0.000944056736079483,
+            "max_abs": 0.12387040257453918,
+            "relative_max": 0.07257796506689485,
+            "cosine": 0.9999948016400785
+          },
+          "decoded_end_to_end": {
+            "mae": 0.12542792195830674,
+            "max_abs": 2.538658022880554,
+            "relative_max": 1.4874467949722223,
+            "cosine": 0.9303276041678107
+          },
+          "image_vs_upstream": {
+            "mae": 15.986420313517252,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9553455707406845,
+            "psnr_db": 19.33306111616265
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 14.755762418111166,
+            "max_abs": 252.0,
+            "relative_max": 0.9882352941176471,
+            "cosine": 0.9607450996217698,
+            "psnr_db": 19.87220609488583
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 15.345108985900879,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9466609687306875,
+            "psnr_db": 18.610469915401485
+          }
+        },
+        {
+          "id": 6,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.2591065922101592,
+            "max_abs": 4.712992548942566,
+            "relative_max": 0.9855753142038906,
+            "cosine": 0.914327263372177
+          },
+          "decoder_same_latent": {
+            "mae": 0.0007896116503548489,
+            "max_abs": 0.09386198222637177,
+            "relative_max": 0.05501597994925126,
+            "cosine": 0.9999962954861776
+          },
+          "decoded_end_to_end": {
+            "mae": 0.1464435989919506,
+            "max_abs": 2.2993475198745728,
+            "relative_max": 1.3477326394481153,
+            "cosine": 0.9170922210793365
+          },
+          "image_vs_upstream": {
+            "mae": 18.660032908121746,
+            "max_abs": 237.0,
+            "relative_max": 0.9294117647058824,
+            "cosine": 0.9459946555433196,
+            "psnr_db": 17.737610481729927
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 18.59652805328369,
+            "max_abs": 238.0,
+            "relative_max": 0.9333333333333333,
+            "cosine": 0.9455957019678456,
+            "psnr_db": 17.714419415018423
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 3.1491470336914062,
+            "max_abs": 229.0,
+            "relative_max": 0.8980392156862745,
+            "cosine": 0.9961073939539827,
+            "psnr_db": 29.471098867450376
+          }
+        },
+        {
+          "id": 6,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.2988442911561551,
+            "max_abs": 4.501043319702148,
+            "relative_max": 0.7774087768701549,
+            "cosine": 0.8890325758695756
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008687728012572263,
+            "max_abs": 0.1150660514831543,
+            "relative_max": 0.06656889145503225,
+            "cosine": 0.9999951688471496
+          },
+          "decoded_end_to_end": {
+            "mae": 0.15203407064635024,
+            "max_abs": 2.6003000736236572,
+            "relative_max": 1.5043454704527457,
+            "cosine": 0.9125515749105317
+          },
+          "image_vs_upstream": {
+            "mae": 19.375467618306477,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9541264904774331,
+            "psnr_db": 18.11706375719765
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 19.337629954020183,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9539820548822865,
+            "psnr_db": 18.102178720148576
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 2.603076616923014,
+            "max_abs": 202.0,
+            "relative_max": 0.792156862745098,
+            "cosine": 0.9983024253165116,
+            "psnr_db": 32.361465931774
+          }
+        },
+        {
+          "id": 7,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.33352542379850547,
+            "max_abs": 3.80266797542572,
+            "relative_max": 0.7998810776144469,
+            "cosine": 0.8774529797749896
+          },
+          "decoder_same_latent": {
+            "mae": 0.0007258003846552322,
+            "max_abs": 0.07028263807296753,
+            "relative_max": 0.042972324316854375,
+            "cosine": 0.9999965428925709
+          },
+          "decoded_end_to_end": {
+            "mae": 0.16169459395282493,
+            "max_abs": 2.389361262321472,
+            "relative_max": 1.4609071299800682,
+            "cosine": 0.8808828402659745
+          },
+          "image_vs_upstream": {
+            "mae": 20.612369219462078,
+            "max_abs": 250.0,
+            "relative_max": 0.9803921568627451,
+            "cosine": 0.951056452236539,
+            "psnr_db": 16.761137310289374
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 19.7612247467041,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9544105277237337,
+            "psnr_db": 17.009686249394257
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 3.7829106648763022,
+            "max_abs": 241.0,
+            "relative_max": 0.9450980392156862,
+            "cosine": 0.9961724165791043,
+            "psnr_db": 28.16602817224606
+          }
+        },
+        {
+          "id": 7,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.26322116358122827,
+            "max_abs": 4.170965373516083,
+            "relative_max": 0.7492358835844063,
+            "cosine": 0.92271932251881
+          },
+          "decoder_same_latent": {
+            "mae": 0.0006280398777321894,
+            "max_abs": 0.11540165543556213,
+            "relative_max": 0.08589404056949587,
+            "cosine": 0.9999982682289643
+          },
+          "decoded_end_to_end": {
+            "mae": 0.11629105741119598,
+            "max_abs": 2.042815089225769,
+            "relative_max": 1.5204776871499288,
+            "cosine": 0.9494064210114392
+          },
+          "image_vs_upstream": {
+            "mae": 14.823488235473633,
+            "max_abs": 251.0,
+            "relative_max": 0.984313725490196,
+            "cosine": 0.9661211590263563,
+            "psnr_db": 19.045331270601523
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 15.06769847869873,
+            "max_abs": 251.0,
+            "relative_max": 0.984313725490196,
+            "cosine": 0.9649592456459009,
+            "psnr_db": 18.90102892570793
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 5.869473457336426,
+            "max_abs": 252.0,
+            "relative_max": 0.9882352941176471,
+            "cosine": 0.9899365324200597,
+            "psnr_db": 24.42579347055764
+          }
+        },
+        {
+          "id": 8,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.4027415794237861,
+            "max_abs": 4.091246247291565,
+            "relative_max": 0.6494432742307283,
+            "cosine": 0.8581076122369871
+          },
+          "decoder_same_latent": {
+            "mae": 0.000845952125607378,
+            "max_abs": 0.07299643754959106,
+            "relative_max": 0.05536759766029417,
+            "cosine": 0.9999967388134132
+          },
+          "decoded_end_to_end": {
+            "mae": 0.21665947065071975,
+            "max_abs": 2.0478515028953552,
+            "relative_max": 1.5532897479183074,
+            "cosine": 0.8560303208550316
+          },
+          "image_vs_upstream": {
+            "mae": 27.61921723683675,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9326333115561953,
+            "psnr_db": 16.162688007779046
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 27.574316024780273,
+            "max_abs": 252.0,
+            "relative_max": 0.9882352941176471,
+            "cosine": 0.9323364769019493,
+            "psnr_db": 16.169186884703603
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 7.765612284342448,
+            "max_abs": 247.0,
+            "relative_max": 0.9686274509803922,
+            "cosine": 0.9877043224445072,
+            "psnr_db": 24.64481555003946
+          }
+        },
+        {
+          "id": 8,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.4005479212106273,
+            "max_abs": 4.155405342578888,
+            "relative_max": 0.6675588340398052,
+            "cosine": 0.8743396417552248
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008996968674758558,
+            "max_abs": 0.08627238869667053,
+            "relative_max": 0.051374935063035886,
+            "cosine": 0.9999966612283375
+          },
+          "decoded_end_to_end": {
+            "mae": 0.20112677818550107,
+            "max_abs": 2.552736282348633,
+            "relative_max": 1.52014639585119,
+            "cosine": 0.8881966555277023
+          },
+          "image_vs_upstream": {
+            "mae": 25.626415888468426,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9093748275046366,
+            "psnr_db": 16.001899306351905
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 25.607672373453777,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.909641200855688,
+            "psnr_db": 16.023428389377305
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 6.402629534403483,
+            "max_abs": 246.0,
+            "relative_max": 0.9647058823529412,
+            "cosine": 0.9897005706425416,
+            "psnr_db": 26.25896697177881
+          }
+        },
+        {
+          "id": 9,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.4500623934964949,
+            "max_abs": 5.766917943954468,
+            "relative_max": 1.3253107643045823,
+            "cosine": 0.7595637573354741
+          },
+          "decoder_same_latent": {
+            "mae": 0.0012766261603337121,
+            "max_abs": 0.15434741973876953,
+            "relative_max": 0.09284895393615929,
+            "cosine": 0.999984694837616
+          },
+          "decoded_end_to_end": {
+            "mae": 0.31456545146548165,
+            "max_abs": 2.242185354232788,
+            "relative_max": 1.348804955883552,
+            "cosine": 0.4423644926921342
+          },
+          "image_vs_upstream": {
+            "mae": 40.10351689656576,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9088189229719367,
+            "psnr_db": 12.00281323299057
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 39.921950340270996,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9090168046563504,
+            "psnr_db": 12.014281177883728
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 5.315279006958008,
+            "max_abs": 221.0,
+            "relative_max": 0.8666666666666667,
+            "cosine": 0.9948449645838495,
+            "psnr_db": 25.54677593700569
+          }
+        },
+        {
+          "id": 9,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.29700938562501733,
+            "max_abs": 6.208460092544556,
+            "relative_max": 1.4552141201795648,
+            "cosine": 0.8704548876634952
+          },
+          "decoder_same_latent": {
+            "mae": 0.0012790905209906962,
+            "max_abs": 0.08510977774858475,
+            "relative_max": 0.06157504621022669,
+            "cosine": 0.9999866643514674
+          },
+          "decoded_end_to_end": {
+            "mae": 0.15662958741475294,
+            "max_abs": 1.9613548517227173,
+            "relative_max": 1.4189969569211673,
+            "cosine": 0.8197076340809957
+          },
+          "image_vs_upstream": {
+            "mae": 19.96826394399007,
+            "max_abs": 250.0,
+            "relative_max": 0.9803921568627451,
+            "cosine": 0.9698636221768617,
+            "psnr_db": 17.52437814061402
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 20.07993793487549,
+            "max_abs": 245.0,
+            "relative_max": 0.9607843137254902,
+            "cosine": 0.9696987246625312,
+            "psnr_db": 17.496340984643677
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 2.994248390197754,
+            "max_abs": 197.0,
+            "relative_max": 0.7725490196078432,
+            "cosine": 0.9979840781583791,
+            "psnr_db": 29.293528774156798
+          }
+        }
+      ]
+    },
+    {
+      "name": "dit-q4-gemma-q4",
+      "artifact_metadata": {
+        "dit": {
+          "converted_at": "2026-12-30T16:22:40.585367+00:00",
+          "mlx_version": "0.32.4",
+          "python_version": "3.12.11",
+          "converter_sha256": "f4d677b540716c69528751cbce67bea5c2ca764877aaf2e361b41c4550eb76ba",
+          "source": {
+            "repo": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+            "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1"
+          },
+          "dtype": "float16",
+          "quantization": {
+            "bits": 4,
+            "group_size": 64,
+            "scope": "transformer_blocks Linear",
+            "device": "cpu"
+          },
+          "weight_sha256": {
+            "transformer.safetensors": "a382c36f1e1e80524b35688d38e5dbdae44c30e63e06c31c2846a100b8d218fc",
+            "decoder.safetensors": "bcd5cff91fa602c196bf872138f04efa88b2a9d84e6b29bf39fe596866d0ae30"
+          }
+        },
+        "gemma": {
+          "bits": 4,
+          "embed_bits": 4,
+          "group_size": 64,
+          "mode": "affine",
+          "device": "cpu",
+          "dtype": "bfloat16",
+          "vocab_size": 256000,
+          "source": {
+            "repo": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+            "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1"
+          },
+          "mlx_version": "0.32.5",
+          "converted_at": "2026-12-30T17:05:36.482702+00:00",
+          "weight_sha256": "5dce624b66fe44c766c103354c669123941444c57f32ef0c0cafe77f4357c53f"
+        }
+      },
+      "model_weight_bytes": 2148658099,
+      "dit_decoder_bytes": 677669008,
+      "gemma_bytes": 1470989091,
+      "load_seconds": 43.831762958085164,
+      "cold_encode_seconds": 0.3679654588922858,
+      "cold_render_seconds": 1.2186640419531614,
+      "cold_peak_mlx_allocator_bytes": 5245204192,
+      "warm_peak_mlx_allocator_bytes": 5245220576,
+      "benchmark_prompt_id": 0,
+      "benchmark_seconds": {
+        "text_encoding": {
+          "mean": 0.3520212331786752,
+          "median": 0.3502859164727852,
+          "p95": 0.360347537312191
+        },
+        "denoising": {
+          "mean": 0.3770503043429926,
+          "median": 0.3749313334701583,
+          "p95": 0.38509961027884854
+        },
+        "decoding": {
+          "mean": 0.8054678290616721,
+          "median": 0.8005565835628659,
+          "p95": 0.826216012367513
+        },
+        "total": {
+          "mean": 1.534648483619094,
+          "median": 1.5304426250513643,
+          "p95": 1.5616775796748696
+        }
+      },
+      "benchmark_raw": [
+        {
+          "text_encoding": 0.36598374997265637,
+          "denoising": 0.37897683400660753,
+          "decoding": 0.8345362499821931,
+          "total": 1.5796512919478118
+        },
+        {
+          "text_encoding": 0.3514880419243127,
+          "denoising": 0.37327100010588765,
+          "decoding": 0.8005753750912845,
+          "total": 1.5254450419452041
+        },
+        {
+          "text_encoding": 0.3492873751092702,
+          "denoising": 0.37330858409404755,
+          "decoding": 0.8005377920344472,
+          "total": 1.5232420419342816
+        },
+        {
+          "text_encoding": 0.34874145803041756,
+          "denoising": 0.3729912501294166,
+          "decoding": 0.804038249887526,
+          "total": 1.5258713751100004
+        },
+        {
+          "text_encoding": 0.34902645787224174,
+          "denoising": 0.3745389999821782,
+          "decoding": 0.8160468330606818,
+          "total": 1.5397097091190517
+        },
+        {
+          "text_encoding": 0.3514810409396887,
+          "denoising": 0.37359245913103223,
+          "decoding": 0.796196541050449,
+          "total": 1.5213891670573503
+        },
+        {
+          "text_encoding": 0.3502494159620255,
+          "denoising": 0.37532366695813835,
+          "decoding": 0.7963990829885006,
+          "total": 1.5220684590749443
+        },
+        {
+          "text_encoding": 0.3503224169835448,
+          "denoising": 0.37845154106616974,
+          "decoding": 0.8072356667835265,
+          "total": 1.5361095829866827
+        },
+        {
+          "text_encoding": 0.3501735420431942,
+          "denoising": 0.3842717909719795,
+          "decoding": 0.8004720828030258,
+          "total": 1.5350138749927282
+        },
+        {
+          "text_encoding": 0.35345883294939995,
+          "denoising": 0.3857769169844687,
+          "decoding": 0.7986404169350863,
+          "total": 1.537984292022884
+        }
+      ],
+      "conditioning": [
+        {
+          "id": 0,
+          "vs_torch_fp32": {
+            "mae": 0.30629428716744195,
+            "max_abs": 6.569093704223633,
+            "relative_max": 0.0970942625672917,
+            "cosine": 0.9817092995043345
+          },
+          "vs_torch_bf16": {
+            "mae": 0.3065261543752291,
+            "max_abs": 6.5,
+            "relative_max": 0.0962962962962963,
+            "cosine": 0.9816327128242195
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.30559434477462727,
+            "max_abs": 6.44140625,
+            "relative_max": 0.09542824074074074,
+            "cosine": 0.9818099628601195
+          }
+        },
+        {
+          "id": 1,
+          "vs_torch_fp32": {
+            "mae": 0.3018671256941385,
+            "max_abs": 7.639911822974682,
+            "relative_max": 0.11292145278030076,
+            "cosine": 0.9812117768811409
+          },
+          "vs_torch_bf16": {
+            "mae": 0.30240633086887775,
+            "max_abs": 7.67364501953125,
+            "relative_max": 0.11368362991898148,
+            "cosine": 0.9810890791447426
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.30082882254349963,
+            "max_abs": 7.2734375,
+            "relative_max": 0.10775462962962963,
+            "cosine": 0.981266771263446
+          }
+        },
+        {
+          "id": 2,
+          "vs_torch_fp32": {
+            "mae": 0.313120707904703,
+            "max_abs": 8.109859466552734,
+            "relative_max": 0.11986749769196185,
+            "cosine": 0.9820686422455411
+          },
+          "vs_torch_bf16": {
+            "mae": 0.3128270638209802,
+            "max_abs": 7.75,
+            "relative_max": 0.11481481481481481,
+            "cosine": 0.9821424978173294
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.3111764118903213,
+            "max_abs": 7.75,
+            "relative_max": 0.11481481481481481,
+            "cosine": 0.9822450437772275
+          }
+        },
+        {
+          "id": 3,
+          "vs_torch_fp32": {
+            "mae": 0.2850109016236384,
+            "max_abs": 7.823369860649109,
+            "relative_max": 0.1156330479686276,
+            "cosine": 0.9852697778547866
+          },
+          "vs_torch_bf16": {
+            "mae": 0.2852653670265819,
+            "max_abs": 7.875,
+            "relative_max": 0.11666666666666667,
+            "cosine": 0.98521931466648
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.28421283185933577,
+            "max_abs": 7.8984375,
+            "relative_max": 0.11701388888888889,
+            "cosine": 0.9852960676443434
+          }
+        },
+        {
+          "id": 4,
+          "vs_torch_fp32": {
+            "mae": 0.3181330837827308,
+            "max_abs": 6.539515495300293,
+            "relative_max": 0.0966570828720734,
+            "cosine": 0.9795478380910797
+          },
+          "vs_torch_bf16": {
+            "mae": 0.3185910496998716,
+            "max_abs": 6.53125,
+            "relative_max": 0.09675925925925925,
+            "cosine": 0.9795574840688928
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.31709882579053994,
+            "max_abs": 6.625,
+            "relative_max": 0.09814814814814815,
+            "cosine": 0.9797182238472762
+          }
+        },
+        {
+          "id": 5,
+          "vs_torch_fp32": {
+            "mae": 0.29813819564693655,
+            "max_abs": 5.831066131591797,
+            "relative_max": 0.08618587152501697,
+            "cosine": 0.9860619467550268
+          },
+          "vs_torch_bf16": {
+            "mae": 0.2987539255548091,
+            "max_abs": 5.90625,
+            "relative_max": 0.0875,
+            "cosine": 0.9859973303000558
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.29727597824401325,
+            "max_abs": 5.65625,
+            "relative_max": 0.0837962962962963,
+            "cosine": 0.9861247260718348
+          }
+        },
+        {
+          "id": 6,
+          "vs_torch_fp32": {
+            "mae": 0.29110698530311085,
+            "max_abs": 5.962800025939941,
+            "relative_max": 0.08813295979970953,
+            "cosine": 0.984833102215406
+          },
+          "vs_torch_bf16": {
+            "mae": 0.29149214027538184,
+            "max_abs": 6.125,
+            "relative_max": 0.09074074074074075,
+            "cosine": 0.9847442077018873
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.28996425098369993,
+            "max_abs": 5.9375,
+            "relative_max": 0.08796296296296297,
+            "cosine": 0.9848632762397029
+          }
+        },
+        {
+          "id": 7,
+          "vs_torch_fp32": {
+            "mae": 0.30675395420984736,
+            "max_abs": 6.507067263126373,
+            "relative_max": 0.09617748289734426,
+            "cosine": 0.9816679960130291
+          },
+          "vs_torch_bf16": {
+            "mae": 0.30766394302352434,
+            "max_abs": 6.640625,
+            "relative_max": 0.09837962962962964,
+            "cosine": 0.9815461514288933
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.3050464457935757,
+            "max_abs": 6.25,
+            "relative_max": 0.09259259259259259,
+            "cosine": 0.9817535690948958
+          }
+        },
+        {
+          "id": 8,
+          "vs_torch_fp32": {
+            "mae": 0.31503818323519533,
+            "max_abs": 6.099082976579666,
+            "relative_max": 0.09014728524377359,
+            "cosine": 0.9825462688814699
+          },
+          "vs_torch_bf16": {
+            "mae": 0.31656085598197853,
+            "max_abs": 6.328125,
+            "relative_max": 0.09375,
+            "cosine": 0.9823401310653204
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.3145815808363635,
+            "max_abs": 6.0546875,
+            "relative_max": 0.08969907407407407,
+            "cosine": 0.9825002932541325
+          }
+        },
+        {
+          "id": 9,
+          "vs_torch_fp32": {
+            "mae": 0.30638021110691743,
+            "max_abs": 7.5065412521362305,
+            "relative_max": 0.11095017366528186,
+            "cosine": 0.9846848018110981
+          },
+          "vs_torch_bf16": {
+            "mae": 0.3070586422192199,
+            "max_abs": 7.4375,
+            "relative_max": 0.11018518518518519,
+            "cosine": 0.9845976206665163
+          },
+          "vs_mlx_bf16": {
+            "mae": 0.30597747297632316,
+            "max_abs": 7.5,
+            "relative_max": 0.1111111111111111,
+            "cosine": 0.9846494765391949
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": 0,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.24432388296106744,
+            "max_abs": 4.301483988761902,
+            "relative_max": 1.0188843440064967,
+            "cosine": 0.8956589042410744
+          },
+          "decoder_same_latent": {
+            "mae": 0.0012829351988448885,
+            "max_abs": 0.12255135178565979,
+            "relative_max": 0.08135298753062899,
+            "cosine": 0.9999886413385309
+          },
+          "decoded_end_to_end": {
+            "mae": 0.17340427826406013,
+            "max_abs": 1.9135172367095947,
+            "relative_max": 1.2702458327015769,
+            "cosine": 0.82843519340126
+          },
+          "image_vs_upstream": {
+            "mae": 22.105872472127277,
+            "max_abs": 243.0,
+            "relative_max": 0.9529411764705882,
+            "cosine": 0.934987705368989,
+            "psnr_db": 16.80171358994911
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 21.06885306040446,
+            "max_abs": 243.0,
+            "relative_max": 0.9529411764705882,
+            "cosine": 0.9394807912943491,
+            "psnr_db": 17.111395620846082
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 24.60025469462077,
+            "max_abs": 248.0,
+            "relative_max": 0.9725490196078431,
+            "cosine": 0.9198036111802381,
+            "psnr_db": 16.00695835512927
+          }
+        },
+        {
+          "id": 0,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.34571502140449795,
+            "max_abs": 4.56806218624115,
+            "relative_max": 1.285988183711241,
+            "cosine": 0.8214771751206702
+          },
+          "decoder_same_latent": {
+            "mae": 0.0011310359609883653,
+            "max_abs": 0.0839458703994751,
+            "relative_max": 0.053496184481913796,
+            "cosine": 0.9999907665775647
+          },
+          "decoded_end_to_end": {
+            "mae": 0.24197874902525804,
+            "max_abs": 2.175400495529175,
+            "relative_max": 1.3863174647791026,
+            "cosine": 0.7107443844743363
+          },
+          "image_vs_upstream": {
+            "mae": 30.848100980122883,
+            "max_abs": 247.0,
+            "relative_max": 0.9686274509803922,
+            "cosine": 0.9055130440161827,
+            "psnr_db": 14.500762701179621
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 30.806480089823406,
+            "max_abs": 246.0,
+            "relative_max": 0.9647058823529412,
+            "cosine": 0.9055857529853207,
+            "psnr_db": 14.508516678480294
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 15.499220848083496,
+            "max_abs": 240.0,
+            "relative_max": 0.9411764705882353,
+            "cosine": 0.9755938017441922,
+            "psnr_db": 20.445170267314477
+          }
+        },
+        {
+          "id": 1,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.33155567365689365,
+            "max_abs": 3.227043390274048,
+            "relative_max": 0.6191126735399427,
+            "cosine": 0.8708151982731245
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008992309258358441,
+            "max_abs": 0.06638409197330475,
+            "relative_max": 0.04689523065329007,
+            "cosine": 0.999995656202557
+          },
+          "decoded_end_to_end": {
+            "mae": 0.17808547318859377,
+            "max_abs": 1.717313826084137,
+            "relative_max": 1.2131494998935137,
+            "cosine": 0.8772211076558257
+          },
+          "image_vs_upstream": {
+            "mae": 22.691207885742188,
+            "max_abs": 219.0,
+            "relative_max": 0.8588235294117647,
+            "cosine": 0.9600839564694286,
+            "psnr_db": 17.736976354375905
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 22.47810649871826,
+            "max_abs": 219.0,
+            "relative_max": 0.8588235294117647,
+            "cosine": 0.9609168587512374,
+            "psnr_db": 17.830024249071553
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 12.124699592590332,
+            "max_abs": 216.0,
+            "relative_max": 0.8470588235294118,
+            "cosine": 0.9857049130896198,
+            "psnr_db": 22.32011812507603
+          }
+        },
+        {
+          "id": 1,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.35944981660181696,
+            "max_abs": 4.174487829208374,
+            "relative_max": 1.0279208326283493,
+            "cosine": 0.8496621164932299
+          },
+          "decoder_same_latent": {
+            "mae": 0.000866105150200247,
+            "max_abs": 0.061555877327919006,
+            "relative_max": 0.03995305342495558,
+            "cosine": 0.9999956196387225
+          },
+          "decoded_end_to_end": {
+            "mae": 0.21524668924329704,
+            "max_abs": 2.053881049156189,
+            "relative_max": 1.333078543390735,
+            "cosine": 0.806857255923259
+          },
+          "image_vs_upstream": {
+            "mae": 27.431631088256836,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9456794950473207,
+            "psnr_db": 16.14080761103161
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 27.2400639851888,
+            "max_abs": 240.0,
+            "relative_max": 0.9411764705882353,
+            "cosine": 0.9460628348672713,
+            "psnr_db": 16.17510283440453
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 14.510040283203125,
+            "max_abs": 242.0,
+            "relative_max": 0.9490196078431372,
+            "cosine": 0.9803851846567867,
+            "psnr_db": 20.61428329133109
+          }
+        },
+        {
+          "id": 2,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.20528518135341312,
+            "max_abs": 3.2221693992614746,
+            "relative_max": 0.5549076475896006,
+            "cosine": 0.9066970706455656
+          },
+          "decoder_same_latent": {
+            "mae": 0.0005420089477379264,
+            "max_abs": 0.03927534818649292,
+            "relative_max": 0.032650630802907095,
+            "cosine": 0.9999988078920278
+          },
+          "decoded_end_to_end": {
+            "mae": 0.09131710291875901,
+            "max_abs": 1.462515652179718,
+            "relative_max": 1.2158277598469551,
+            "cosine": 0.9700222269239474
+          },
+          "image_vs_upstream": {
+            "mae": 11.64382521311442,
+            "max_abs": 187.0,
+            "relative_max": 0.7890295358649789,
+            "cosine": 0.9743443728243838,
+            "psnr_db": 23.100010740113174
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 11.513843854268393,
+            "max_abs": 181.0,
+            "relative_max": 0.7835497835497836,
+            "cosine": 0.9756713159992135,
+            "psnr_db": 23.33031691962926
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 13.01162083943685,
+            "max_abs": 163.0,
+            "relative_max": 0.7212389380530974,
+            "cosine": 0.9758767472543473,
+            "psnr_db": 23.049531672289277
+          }
+        },
+        {
+          "id": 2,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.197120436649314,
+            "max_abs": 3.760138601064682,
+            "relative_max": 0.6971660270924267,
+            "cosine": 0.938508930080249
+          },
+          "decoder_same_latent": {
+            "mae": 0.0006068937091547507,
+            "max_abs": 0.04323127865791321,
+            "relative_max": 0.03440109131019452,
+            "cosine": 0.999998843960583
+          },
+          "decoded_end_to_end": {
+            "mae": 0.08079444127747278,
+            "max_abs": 2.0170774459838867,
+            "relative_max": 1.605080107579106,
+            "cosine": 0.978037323408379
+          },
+          "image_vs_upstream": {
+            "mae": 10.30125649770101,
+            "max_abs": 246.0,
+            "relative_max": 0.9647058823529412,
+            "cosine": 0.9639328950610034,
+            "psnr_db": 22.51945979078014
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 10.242571194966635,
+            "max_abs": 250.0,
+            "relative_max": 0.9803921568627451,
+            "cosine": 0.9650026604018688,
+            "psnr_db": 22.637498063327882
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 8.83456293741862,
+            "max_abs": 204.0,
+            "relative_max": 0.8,
+            "cosine": 0.9721015178304527,
+            "psnr_db": 23.86191102692633
+          }
+        },
+        {
+          "id": 3,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.2999958827923628,
+            "max_abs": 5.433856844902039,
+            "relative_max": 0.8947744538013074,
+            "cosine": 0.8759072694030388
+          },
+          "decoder_same_latent": {
+            "mae": 0.00122019832560701,
+            "max_abs": 0.06609168648719788,
+            "relative_max": 0.04867475598850314,
+            "cosine": 0.9999922937595147
+          },
+          "decoded_end_to_end": {
+            "mae": 0.21643298335592928,
+            "max_abs": 2.2308695316314697,
+            "relative_max": 1.6429756277346872,
+            "cosine": 0.8110583970985646
+          },
+          "image_vs_upstream": {
+            "mae": 27.5936377843221,
+            "max_abs": 248.0,
+            "relative_max": 0.9725490196078431,
+            "cosine": 0.9533704972949966,
+            "psnr_db": 14.78965721261281
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 28.249061902364094,
+            "max_abs": 250.0,
+            "relative_max": 0.9803921568627451,
+            "cosine": 0.9509815546077643,
+            "psnr_db": 14.564694841739572
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 16.74453353881836,
+            "max_abs": 245.0,
+            "relative_max": 0.9607843137254902,
+            "cosine": 0.9748179989365703,
+            "psnr_db": 17.58199716713242
+          }
+        },
+        {
+          "id": 3,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.3643088427492067,
+            "max_abs": 5.007693886756897,
+            "relative_max": 0.9623374504474199,
+            "cosine": 0.8367428802936641
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008184460602777369,
+            "max_abs": 0.15640641748905182,
+            "relative_max": 0.11509404058176156,
+            "cosine": 0.9999961297421708
+          },
+          "decoded_end_to_end": {
+            "mae": 0.23312401467438124,
+            "max_abs": 2.051815629005432,
+            "relative_max": 1.5098597299409027,
+            "cosine": 0.7592605383134113
+          },
+          "image_vs_upstream": {
+            "mae": 29.721547444661457,
+            "max_abs": 251.0,
+            "relative_max": 0.984313725490196,
+            "cosine": 0.9492603843482809,
+            "psnr_db": 14.25498252900464
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 29.672319094340008,
+            "max_abs": 251.0,
+            "relative_max": 0.984313725490196,
+            "cosine": 0.9493456282701342,
+            "psnr_db": 14.261674478370436
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 16.556263605753582,
+            "max_abs": 247.0,
+            "relative_max": 0.9686274509803922,
+            "cosine": 0.976881105293655,
+            "psnr_db": 18.13208820378904
+          }
+        },
+        {
+          "id": 4,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.5215207200015612,
+            "max_abs": 8.098253726959229,
+            "relative_max": 1.5191512173322363,
+            "cosine": 0.7541894927173112
+          },
+          "decoder_same_latent": {
+            "mae": 0.000669393925449957,
+            "max_abs": 0.02538318932056427,
+            "relative_max": 0.022759072354267877,
+            "cosine": 0.9999988424391332
+          },
+          "decoded_end_to_end": {
+            "mae": 0.26979308402784924,
+            "max_abs": 2.008081793785095,
+            "relative_max": 1.800486072135046,
+            "cosine": 0.7386683379019883
+          },
+          "image_vs_upstream": {
+            "mae": 34.38094743092855,
+            "max_abs": 254.0,
+            "relative_max": 0.996078431372549,
+            "cosine": 0.8991178527984887,
+            "psnr_db": 13.22996937577889
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 34.08140627543131,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.8992076557994602,
+            "psnr_db": 13.228372875443117
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 33.35063521067301,
+            "max_abs": 254.0,
+            "relative_max": 0.996078431372549,
+            "cosine": 0.8982827623313909,
+            "psnr_db": 13.147394993868659
+          }
+        },
+        {
+          "id": 4,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.4938339875546447,
+            "max_abs": 8.360194206237793,
+            "relative_max": 1.552215182168797,
+            "cosine": 0.7405350071113053
+          },
+          "decoder_same_latent": {
+            "mae": 0.00084955007503044,
+            "max_abs": 0.03840839862823486,
+            "relative_max": 0.034585189831947964,
+            "cosine": 0.9999977717564865
+          },
+          "decoded_end_to_end": {
+            "mae": 0.3006744807429694,
+            "max_abs": 2.0763728618621826,
+            "relative_max": 1.8696887179414516,
+            "cosine": 0.6589256588510429
+          },
+          "image_vs_upstream": {
+            "mae": 38.32387606302897,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9069954935863318,
+            "psnr_db": 12.384024489605512
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 38.25197728474935,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9070499958765305,
+            "psnr_db": 12.384398627973447
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 37.08973789215088,
+            "max_abs": 254.0,
+            "relative_max": 0.996078431372549,
+            "cosine": 0.9189173135950246,
+            "psnr_db": 12.97321677798308
+          }
+        },
+        {
+          "id": 5,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.3690280478280066,
+            "max_abs": 4.526851534843445,
+            "relative_max": 0.9874093678237014,
+            "cosine": 0.8547127011054346
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008574513613907042,
+            "max_abs": 0.08833341300487518,
+            "relative_max": 0.06134357988617327,
+            "cosine": 0.9999966155225029
+          },
+          "decoded_end_to_end": {
+            "mae": 0.20004857074973004,
+            "max_abs": 2.182047128677368,
+            "relative_max": 1.5153335278240365,
+            "cosine": 0.8649136652024344
+          },
+          "image_vs_upstream": {
+            "mae": 25.503852208455402,
+            "max_abs": 250.0,
+            "relative_max": 0.9803921568627451,
+            "cosine": 0.9093642759845,
+            "psnr_db": 16.286396014720694
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 25.388529141743977,
+            "max_abs": 252.0,
+            "relative_max": 0.9882352941176471,
+            "cosine": 0.9099583137923037,
+            "psnr_db": 16.31179835064112
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 22.467907905578613,
+            "max_abs": 250.0,
+            "relative_max": 0.9803921568627451,
+            "cosine": 0.9202275236027927,
+            "psnr_db": 16.78445456604883
+          }
+        },
+        {
+          "id": 5,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.40281023780261904,
+            "max_abs": 4.434011936187744,
+            "relative_max": 1.0149128540935148,
+            "cosine": 0.8305797113092013
+          },
+          "decoder_same_latent": {
+            "mae": 0.000944056736079483,
+            "max_abs": 0.12387040257453918,
+            "relative_max": 0.07257796506689485,
+            "cosine": 0.9999948016400785
+          },
+          "decoded_end_to_end": {
+            "mae": 0.20743523719441345,
+            "max_abs": 2.4635918140411377,
+            "relative_max": 1.443464111703126,
+            "cosine": 0.8450487745846932
+          },
+          "image_vs_upstream": {
+            "mae": 26.442760785420734,
+            "max_abs": 251.0,
+            "relative_max": 0.984313725490196,
+            "cosine": 0.9114905178023058,
+            "psnr_db": 15.993794603143359
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 25.565316518147785,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9165825507979848,
+            "psnr_db": 16.23933568657107
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 26.140668233235676,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9094103058721497,
+            "psnr_db": 15.90916467991372
+          }
+        },
+        {
+          "id": 6,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.3580399948732875,
+            "max_abs": 4.871774315834045,
+            "relative_max": 1.0187795656786844,
+            "cosine": 0.8475226004098898
+          },
+          "decoder_same_latent": {
+            "mae": 0.0007896116503548489,
+            "max_abs": 0.09386198222637177,
+            "relative_max": 0.05501597994925126,
+            "cosine": 0.9999962954861776
+          },
+          "decoded_end_to_end": {
+            "mae": 0.19206850493851324,
+            "max_abs": 2.2751078605651855,
+            "relative_max": 1.333524878447227,
+            "cosine": 0.869736810659603
+          },
+          "image_vs_upstream": {
+            "mae": 24.47675100962321,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9129632290381006,
+            "psnr_db": 15.735071353294733
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 24.397036870320637,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9125045903793573,
+            "psnr_db": 15.720826380787393
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 19.173715273539226,
+            "max_abs": 250.0,
+            "relative_max": 0.9803921568627451,
+            "cosine": 0.9347003753440898,
+            "psnr_db": 17.31609823346438
+          }
+        },
+        {
+          "id": 6,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.3370756338658012,
+            "max_abs": 4.4557154178619385,
+            "relative_max": 0.7695798567232544,
+            "cosine": 0.8584524495459696
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008687728012572263,
+            "max_abs": 0.1150660514831543,
+            "relative_max": 0.06656889145503225,
+            "cosine": 0.9999951688471496
+          },
+          "decoded_end_to_end": {
+            "mae": 0.17800201195142548,
+            "max_abs": 2.5495188236236572,
+            "relative_max": 1.4749671136252696,
+            "cosine": 0.8876806696299494
+          },
+          "image_vs_upstream": {
+            "mae": 22.686134974161785,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9411567260183759,
+            "psnr_db": 16.96617350576026
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 22.614927609761555,
+            "max_abs": 254.0,
+            "relative_max": 0.996078431372549,
+            "cosine": 0.9413337733716174,
+            "psnr_db": 16.978033641615124
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 16.553285598754883,
+            "max_abs": 248.0,
+            "relative_max": 0.9725490196078431,
+            "cosine": 0.9589029868202331,
+            "psnr_db": 18.467196416762746
+          }
+        },
+        {
+          "id": 7,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.4305111813293152,
+            "max_abs": 5.210747480392456,
+            "relative_max": 1.0960668500979143,
+            "cosine": 0.8024754355500482
+          },
+          "decoder_same_latent": {
+            "mae": 0.0007258003846552322,
+            "max_abs": 0.07028263807296753,
+            "relative_max": 0.042972324316854375,
+            "cosine": 0.9999965428925709
+          },
+          "decoded_end_to_end": {
+            "mae": 0.2229790753639457,
+            "max_abs": 2.377003788948059,
+            "relative_max": 1.4533515036106102,
+            "cosine": 0.8001725616730816
+          },
+          "image_vs_upstream": {
+            "mae": 28.425142288208008,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9144103882525566,
+            "psnr_db": 14.387769821621276
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 28.219905535380047,
+            "max_abs": 250.0,
+            "relative_max": 0.9803921568627451,
+            "cosine": 0.9143826631136154,
+            "psnr_db": 14.347520607853575
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 22.41895643870036,
+            "max_abs": 253.0,
+            "relative_max": 0.9921568627450981,
+            "cosine": 0.9321679378479002,
+            "psnr_db": 15.738351486458718
+          }
+        },
+        {
+          "id": 7,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.443534517649006,
+            "max_abs": 4.7058265209198,
+            "relative_max": 0.845313680565055,
+            "cosine": 0.8053630277595548
+          },
+          "decoder_same_latent": {
+            "mae": 0.0006280398777321894,
+            "max_abs": 0.11540165543556213,
+            "relative_max": 0.08589404056949587,
+            "cosine": 0.9999982682289643
+          },
+          "decoded_end_to_end": {
+            "mae": 0.20204234036030796,
+            "max_abs": 2.154631495475769,
+            "relative_max": 1.6037032084695568,
+            "cosine": 0.8734224382877707
+          },
+          "image_vs_upstream": {
+            "mae": 25.756045659383137,
+            "max_abs": 251.0,
+            "relative_max": 0.984313725490196,
+            "cosine": 0.9125806592587048,
+            "psnr_db": 15.035567638548411
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 25.854326566060383,
+            "max_abs": 251.0,
+            "relative_max": 0.984313725490196,
+            "cosine": 0.9119088122321728,
+            "psnr_db": 15.003947062686452
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 23.05611515045166,
+            "max_abs": 251.0,
+            "relative_max": 0.984313725490196,
+            "cosine": 0.9209312343913664,
+            "psnr_db": 15.592713412067843
+          }
+        },
+        {
+          "id": 8,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.42972136395068006,
+            "max_abs": 3.6232863664627075,
+            "relative_max": 0.5751594548650992,
+            "cosine": 0.8469933182077335
+          },
+          "decoder_same_latent": {
+            "mae": 0.000845952125607378,
+            "max_abs": 0.07299643754959106,
+            "relative_max": 0.05536759766029417,
+            "cosine": 0.9999967388134132
+          },
+          "decoded_end_to_end": {
+            "mae": 0.2243948920098183,
+            "max_abs": 2.285204768180847,
+            "relative_max": 1.7333215486038713,
+            "cosine": 0.8445255080364737
+          },
+          "image_vs_upstream": {
+            "mae": 28.60628859202067,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.923329216446466,
+            "psnr_db": 15.685184028592351
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 28.51111348470052,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9233107319794228,
+            "psnr_db": 15.70512157312601
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 24.02091344197591,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9320872631817135,
+            "psnr_db": 17.167720063131227
+          }
+        },
+        {
+          "id": 8,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.42838415243053163,
+            "max_abs": 4.497569382190704,
+            "relative_max": 0.7225269077901888,
+            "cosine": 0.8618498803748386
+          },
+          "decoder_same_latent": {
+            "mae": 0.0008996968674758558,
+            "max_abs": 0.08627238869667053,
+            "relative_max": 0.051374935063035886,
+            "cosine": 0.9999966612283375
+          },
+          "decoded_end_to_end": {
+            "mae": 0.20621724718093679,
+            "max_abs": 2.655763626098633,
+            "relative_max": 1.5814988537445647,
+            "cosine": 0.8776036431469352
+          },
+          "image_vs_upstream": {
+            "mae": 26.271214485168457,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9010673329041294,
+            "psnr_db": 15.585952180247808
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 26.260799090067547,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9012478654802132,
+            "psnr_db": 15.60020609191004
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 21.235621134440105,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9243744321555353,
+            "psnr_db": 17.168911991627525
+          }
+        },
+        {
+          "id": 9,
+          "seed": 0,
+          "latent_vs_upstream": {
+            "mae": 0.3641119662180259,
+            "max_abs": 5.118054986000061,
+            "relative_max": 1.1761938406561405,
+            "cosine": 0.8429730333810073
+          },
+          "decoder_same_latent": {
+            "mae": 0.0012766261603337121,
+            "max_abs": 0.15434741973876953,
+            "relative_max": 0.09284895393615929,
+            "cosine": 0.999984694837616
+          },
+          "decoded_end_to_end": {
+            "mae": 0.23245280170998042,
+            "max_abs": 2.201658010482788,
+            "relative_max": 1.3244254004665108,
+            "cosine": 0.6746510279410775
+          },
+          "image_vs_upstream": {
+            "mae": 29.631733894348145,
+            "max_abs": 248.0,
+            "relative_max": 0.9725490196078431,
+            "cosine": 0.9464069720243025,
+            "psnr_db": 14.263506303698698
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 29.612250010172527,
+            "max_abs": 249.0,
+            "relative_max": 0.9764705882352941,
+            "cosine": 0.9463733890441046,
+            "psnr_db": 14.263645418200667
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 29.747631390889484,
+            "max_abs": 255.0,
+            "relative_max": 1.0,
+            "cosine": 0.9389047243749171,
+            "psnr_db": 14.292928244358782
+          }
+        },
+        {
+          "id": 9,
+          "seed": 42,
+          "latent_vs_upstream": {
+            "mae": 0.32968631657600156,
+            "max_abs": 4.952113151550293,
+            "relative_max": 1.1607362978005955,
+            "cosine": 0.8580920974927612
+          },
+          "decoder_same_latent": {
+            "mae": 0.0012790905209906962,
+            "max_abs": 0.08510977774858475,
+            "relative_max": 0.06157504621022669,
+            "cosine": 0.9999866643514674
+          },
+          "decoded_end_to_end": {
+            "mae": 0.17702582894640925,
+            "max_abs": 1.950814425945282,
+            "relative_max": 1.411371191451091,
+            "cosine": 0.7725709526409462
+          },
+          "image_vs_upstream": {
+            "mae": 22.56859016418457,
+            "max_abs": 240.0,
+            "relative_max": 0.9411764705882353,
+            "cosine": 0.9626743418743442,
+            "psnr_db": 16.545958569660293
+          },
+          "image_vs_mlx_fp16": {
+            "mae": 22.57847722371419,
+            "max_abs": 241.0,
+            "relative_max": 0.9450980392156862,
+            "cosine": 0.9627275622348438,
+            "psnr_db": 16.54904221759015
+          },
+          "image_vs_dit_q4_gemma_bf16": {
+            "mae": 21.649057388305664,
+            "max_abs": 240.0,
+            "relative_max": 0.9411764705882353,
+            "cosine": 0.9662689590497623,
+            "psnr_db": 17.001343313281275
+          }
+        }
+      ]
+    }
+  ],
+  "quality_note": "PSNR/pixel errors quantify divergence, not prompt adherence or perceptual superiority. No external scoring model downloaded.",
+  "gemma_fp32_vs_upstream": [
+    {
+      "id": 0,
+      "metrics": {
+        "mae": 2.9754733990199174e-06,
+        "max_abs": 0.00011682510375976562,
+        "relative_max": 1.7267294104221272e-06,
+        "cosine": 0.9999999999980906
+      }
+    },
+    {
+      "id": 1,
+      "metrics": {
+        "mae": 2.966184900661991e-06,
+        "max_abs": 7.2479248046875e-05,
+        "relative_max": 1.0712770219761769e-06,
+        "cosine": 0.9999999999981888
+      }
+    },
+    {
+      "id": 2,
+      "metrics": {
+        "mae": 3.0988718133389485e-06,
+        "max_abs": 7.033348083496094e-05,
+        "relative_max": 1.0395615838255664e-06,
+        "cosine": 0.9999999999981874
+      }
+    },
+    {
+      "id": 3,
+      "metrics": {
+        "mae": 3.01779367426682e-06,
+        "max_abs": 6.67572021484375e-05,
+        "relative_max": 9.867025202412156e-07,
+        "cosine": 0.9999999999983459
+      }
+    },
+    {
+      "id": 4,
+      "metrics": {
+        "mae": 2.8975731561620967e-06,
+        "max_abs": 8.058547973632812e-05,
+        "relative_max": 1.1910908994340388e-06,
+        "cosine": 0.9999999999982994
+      }
+    },
+    {
+      "id": 5,
+      "metrics": {
+        "mae": 3.1512013025788414e-06,
+        "max_abs": 9.918212890625e-05,
+        "relative_max": 1.465958030072663e-06,
+        "cosine": 0.999999999998367
+      }
+    },
+    {
+      "id": 6,
+      "metrics": {
+        "mae": 3.073388024331182e-06,
+        "max_abs": 6.29425048828125e-05,
+        "relative_max": 9.303195190845746e-07,
+        "cosine": 0.9999999999982219
+      }
+    },
+    {
+      "id": 7,
+      "metrics": {
+        "mae": 3.218325400400346e-06,
+        "max_abs": 8.487701416015625e-05,
+        "relative_max": 1.2545217757352597e-06,
+        "cosine": 0.9999999999978384
+      }
+    },
+    {
+      "id": 8,
+      "metrics": {
+        "mae": 3.287454375241102e-06,
+        "max_abs": 8.392333984375e-05,
+        "relative_max": 1.2404260254460995e-06,
+        "cosine": 0.9999999999979985
+      }
+    },
+    {
+      "id": 9,
+      "metrics": {
+        "mae": 3.273172712651345e-06,
+        "max_abs": 8.96453857421875e-05,
+        "relative_max": 1.3250005271810608e-06,
+        "cosine": 0.9999999999981414
+      }
+    }
+  ],
+  "current_runtime_fp32_diffusion": [
+    {
+      "seed": 0,
+      "latent": {
+        "mae": 5.384580379796944e-06,
+        "max_abs": 0.0003103017807006836,
+        "relative_max": 7.350059353917641e-05,
+        "cosine": 0.9999999999277386
+      },
+      "decoded": {
+        "mae": 4.951364423836739e-06,
+        "max_abs": 0.0014074444770812988,
+        "relative_max": 0.0009343006937557551,
+        "cosine": 0.9999999996917007
+      },
+      "image": {
+        "mae": 0.0006361007690429688,
+        "max_abs": 1.0,
+        "relative_max": 0.00392156862745098,
+        "cosine": 0.9999999693600607,
+        "psnr_db": 80.09554440230986
+      }
+    },
+    {
+      "seed": 42,
+      "latent": {
+        "mae": 5.492278734919864e-06,
+        "max_abs": 0.00020045042037963867,
+        "relative_max": 5.6430245806324954e-05,
+        "cosine": 0.9999999999326886
+      },
+      "decoded": {
+        "mae": 4.564020358717909e-06,
+        "max_abs": 0.0010183751583099365,
+        "relative_max": 0.0006489799329198114,
+        "cosine": 0.9999999997544261
+      },
+      "image": {
+        "mae": 0.0005941390991210938,
+        "max_abs": 1.0,
+        "relative_max": 0.00392156862745098,
+        "cosine": 0.9999999760575349,
+        "psnr_db": 80.39192227488364
+      }
+    }
+  ]
+}

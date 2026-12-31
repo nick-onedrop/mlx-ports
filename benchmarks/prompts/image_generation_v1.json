@@ -1,0 +1,52 @@
+[
+  {
+    "id": 0,
+    "category": "landscape",
+    "prompt": "A quiet seaside town at sunset, warm light, detailed architecture"
+  },
+  {
+    "id": 1,
+    "category": "architecture",
+    "prompt": "A modern library with curved wooden shelves and soft natural light"
+  },
+  {
+    "id": 2,
+    "category": "portrait",
+    "prompt": "A studio portrait of an elderly woman, detailed skin, soft side lighting"
+  },
+  {
+    "id": 3,
+    "category": "animal",
+    "prompt": "A red fox standing in snow beneath dark pine trees"
+  },
+  {
+    "id": 4,
+    "category": "abstract",
+    "prompt": "Abstract geometric shapes in blue and orange, layered paper textures"
+  },
+  {
+    "id": 5,
+    "category": "anime",
+    "prompt": "Anime illustration of a girl with a red umbrella on a rainy street"
+  },
+  {
+    "id": 6,
+    "category": "photo",
+    "prompt": "A photorealistic glass of water beside sliced lemons on a wooden table"
+  },
+  {
+    "id": 7,
+    "category": "composition",
+    "prompt": "Three people sitting around a table, a cat underneath, a window behind them"
+  },
+  {
+    "id": 8,
+    "category": "detail",
+    "prompt": "Macro photograph of a mechanical watch movement with intricate gears"
+  },
+  {
+    "id": 9,
+    "category": "typography",
+    "prompt": "A vintage travel poster with the words HELLO WORLD above a mountain lake"
+  }
+]

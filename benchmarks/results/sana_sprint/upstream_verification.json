@@ -1,0 +1,11 @@
+{
+  "repo_id": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers",
+  "revision": "aa76e7f4f4928f378716b6716a2130fba3caf5b1",
+  "verified_file_count": 17,
+  "sha256_verified": true,
+  "embedding_shape": [
+    256000,
+    2304
+  ],
+  "total_bytes": 7703536042
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "bits": 8,
+    "embed_bits": 8,
+    "embedding_packed_shape": [
+      256000,
+      576
+    ],
+    "vocabulary_rows": 256000,
+    "weight_bytes": 2778035583
+  },
+  {
+    "bits": 4,
+    "embed_bits": 4,
+    "embedding_packed_shape": [
+      256000,
+      288
+    ],
+    "vocabulary_rows": 256000,
+    "weight_bytes": 1470984995
+  }
+]

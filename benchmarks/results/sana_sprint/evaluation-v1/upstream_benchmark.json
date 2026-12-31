@@ -1,0 +1,103 @@
+{
+  "device": "mps",
+  "dtype": "bfloat16",
+  "gemma_attention": "eager",
+  "versions": {
+    "torch": "2.15.0",
+    "diffusers": "0.43.0",
+    "transformers": "5.23.0"
+  },
+  "load_seconds": 134.21523529104888,
+  "cold_seconds": {
+    "text_encoding": 1.0458490839228034,
+    "denoising": 0.9945596680045128,
+    "decoding": 1.958183208014816,
+    "total": 4.04451825004071
+  },
+  "warm_seconds": {
+    "text_encoding": {
+      "mean": 0.3991480664350092,
+      "median": 0.39871241664513946,
+      "p95": 0.40256214344408364
+    },
+    "denoising": {
+      "mean": 0.4954645749880001,
+      "median": 0.49539845914114267,
+      "p95": 0.49869858275633305
+    },
+    "decoding": {
+      "mean": 1.5101362542249261,
+      "median": 1.5102811250835657,
+      "p95": 1.5121345187537372
+    },
+    "total": {
+      "mean": 2.4114135166164488,
+      "median": 2.4111529790097848,
+      "p95": 2.416692783148028
+    }
+  },
+  "raw_runs": [
+    {
+      "text_encoding": 0.3959832501132041,
+      "denoising": 0.4934418338816613,
+      "decoding": 1.5109854999464005,
+      "total": 2.407389000058174
+    },
+    {
+      "text_encoding": 0.40263637504540384,
+      "denoising": 0.4951548760291189,
+      "decoding": 1.5092460000887513,
+      "total": 2.4141743751242757
+    },
+    {
+      "text_encoding": 0.39803416607901454,
+      "denoising": 0.49599429103545845,
+      "decoding": 1.508658834034577,
+      "total": 2.408926290925592
+    },
+    {
+      "text_encoding": 0.4003785829991102,
+      "denoising": 0.4938450420740992,
+      "decoding": 1.5108145829290152,
+      "total": 2.411937333177775
+    },
+    {
+      "text_encoding": 0.3990065411198884,
+      "denoising": 0.49394949967972934,
+      "decoding": 1.5078519170638174,
+      "total": 2.4074440838303417
+    },
+    {
+      "text_encoding": 0.3976072908844799,
+      "denoising": 0.49564204225316644,
+      "decoding": 1.5093771249521524,
+      "total": 2.4090257920324802
+    },
+    {
+      "text_encoding": 0.4002951248548925,
+      "denoising": 0.4922896660864353,
+      "decoding": 1.510791708016768,
+      "total": 2.4104309580288827
+    },
+    {
+      "text_encoding": 0.39664962515234947,
+      "denoising": 0.49878145777620375,
+      "decoding": 1.5100655001588166,
+      "total": 2.4118749999906868
+    },
+    {
+      "text_encoding": 0.3984182921703905,
+      "denoising": 0.49859729106538,
+      "decoding": 1.5104967500083148,
+      "total": 2.414199999999255
+    },
+    {
+      "text_encoding": 0.40247141593135893,
+      "denoising": 0.4969497499987483,
+      "decoding": 1.513074625050649,
+      "total": 2.418732332997024
+    }
+  ],
+  "peak_memory": null,
+  "note": "Standard upstream pipeline retains the full VAE including encoder. Torch MPS peak memory is not instrumented; MLX allocator peaks are not a comparable whole-system metric. Stage decoding excludes image postprocessing; total includes it."
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "file": "licenses/gemma/terms.md",
+    "url": "https://gemma.ai/resources/terms.md.txt",
+    "sha256": "62ecf72b0b40271d6ef66d49368be0cfafe66ecb3b98a39ef0e9746af5983ba3",
+    "retrieved_at": "2026-12-31T08:21:36.034639+00:00"
+  },
+  {
+    "file": "licenses/gemma/prohibited-use.md",
+    "url": "https://gemma.ai/resources/prohibited-use.md.txt",
+    "sha256": "d3ef3b21a7c5c291b15fcdbc1de75505d2e98ffd8b6f7fe191fcb0a9de4c4dfc",
+    "retrieved_at": "2026-12-31T08:21:36.284822+00:00"
+  }
+]

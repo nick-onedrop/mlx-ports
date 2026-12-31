@@ -1,0 +1,25 @@
+{
+  "extraction_max_pixel_difference": 0,
+  "text_encoder_vocabulary_size": 256000,
+  "tokenizer_vocabulary_size": 256000,
+  "text_encoder_dtype": "bfloat16",
+  "text_encoder_attention": "eager",
+  "dit_bits": 4,
+  "decoder_dtype": "float16",
+  "conditioning_shape": [
+    1,
+    13,
+    2304
+  ],
+  "image_shape": [
+    1024,
+    1024,
+    3
+  ],
+  "prompt": "A quiet seaside town at sunset, warm light, detailed architecture",
+  "seed": 42,
+  "steps": 2,
+  "guidance": 4.5,
+  "cold_prompt_to_image_seconds": 3.000381749821827,
+  "note": "Single smoke run, not a performance benchmark or upstream quality validation."
+}
