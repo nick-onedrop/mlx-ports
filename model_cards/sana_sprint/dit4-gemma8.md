@@ -17,6 +17,9 @@ tags:
 An MLX conversion of SANA-Sprint 0.6B for local image generation on Apple Silicon.
 This MLX port is maintained by Nick One-Drop. It originated in Floyd, a macOS music visualizer developed by monore.
 
+- **Original project:** [SANA](https://github.com/NVlabs/Sana)
+- **Original model weights:** [SANA-Sprint 0.6B Diffusers checkpoint](https://huggingface.co/Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers/tree/aa76e7f4f4928f378716b6716a2130fba3caf5b1)
+
 ## Install and generate
 
 __INSTALLATION__

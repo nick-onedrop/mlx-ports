@@ -4,6 +4,9 @@ Maintained by [Nick One-Drop](https://github.com/nick-onedrop).
 
 MLX model ports for Apple Silicon. The first model is SANA-Sprint 0.6B, extracted from Floyd's existing Python implementation.
 
+- **Original project:** [SANA](https://github.com/NVlabs/Sana)
+- **Original model weights:** [SANA-Sprint 0.6B Diffusers checkpoint](https://huggingface.co/Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers/tree/aa76e7f4f4928f378716b6716a2130fba3caf5b1)
+
 Local conversion, full-checkpoint numerical comparisons, and fixed-prompt quantization/performance evaluation are complete for the recorded M4 Pro setup. The runtime does not require PyTorch. The SANA-Sprint release is available on [Hugging Face](https://huggingface.co/Nick-OneDrop/Sana-Sprint-0.6B-MLX-DiT4bit-Gemma8bit).
 
 ## Local setup
