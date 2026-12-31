@@ -1,5 +1,5 @@
 {
-  "repo_id": "nick-onedrop/Sana-Sprint-0.6B-MLX-DiT4bit-Gemma8bit",
+  "repo_id": "Nick-OneDrop/Sana-Sprint-0.6B-MLX-DiT4bit-Gemma8bit",
   "github_url": "https://github.com/nick-onedrop/mlx-ports.git",
   "model_type": "sana_sprint",
   "renderer": "mlx-fp16-dit-q4",

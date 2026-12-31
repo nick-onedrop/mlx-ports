@@ -24,7 +24,12 @@ __INSTALLATION__
 ```python
 from mlx_ports import load
 
-pipe = load("__REPO_ID__", cache_dir="/path/to/model-cache")
+pipe = load(
+    "__REPO_ID__",
+    revision="0d3262554a055081b0ff288bc2a387642a8028b1",
+    cache_dir="/path/to/model-cache",
+    verify_checksums=True,
+)
 image = pipe.generate("A quiet seaside town at sunset", num_inference_steps=2, seed=42)
 image.save("output.png")
 ```
@@ -33,6 +38,18 @@ Python 3.12+, Apple Silicon and Metal are required. PyTorch is not a runtime dep
 The loader fetches this release's files only, pins the resolved Hub commit, and reuses the cache.
 For offline use pass `local_files_only=True`, or supply a local release directory.
 Set `HF_HOME` and `HF_XET_CACHE` before starting Python if temporary/cache storage also needs a particular volume.
+
+The verified weight snapshot is `0d3262554a055081b0ff288bc2a387642a8028b1`, with source runtime `fcbdac12c24394608b80402180cd83ce78ce1612`. Both repositories were private during validation and require authorized access until publication. The release download is about 3.50 GB plus temporary/cache space. To use the validated source, run `git checkout fcbdac12c24394608b80402180cd83ce78ce1612` and `uv sync --locked` in the source checkout before running the example.
+
+A separate non-editable installation downloaded and checksum-verified all 30 release files. Three online outputs and three outputs from a separate offline process matched the uploaded examples pixel for pixel. The offline process had no saved token, blocked socket connections and made zero connection attempts. This is a loader/install smoke test; the performance and quantization measurements below were not rerun.
+
+If Xet downloads stop progressing, retry with the documented [HF Hub environment variable](https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfhubdisablexet) before starting Python:
+
+```bash
+HF_HUB_DISABLE_XET=1 uv run python your_script.py
+```
+
+The clean-cache verification completed with this HTTP fallback after an interrupted Xet attempt. This observation is specific to that validation environment. For offline execution, keep the same repository ID, revision and cache directory, pass `local_files_only=True` to `load()`, and start with `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1`.
 
 ## Sample images
 
@@ -71,6 +88,8 @@ Ten fixed prompts x two shared initial/per-step noise sequences were used for qu
 ## Reproducibility and limitations
 
 Source: `Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers`, revision `aa76e7f4f4928f378716b6716a2130fba3caf5b1`. Weights are converted locally without PyTorch; affine quantization runs on CPU. Available conversion records, file hashes, runtime source snapshot hashes and the packaging source commit are included. The original conversion Git history is private and is not distributed.
+
+The [pinned upstream Model Card](https://huggingface.co/Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers/blob/aa76e7f4f4928f378716b6716a2130fba3caf5b1/README.md) describes research-oriented intended uses and the inherited model limitations.
 
 The runtime uses eager Gemma attention with softcapping and the default SANA prompt instruction. The initial token window is limited to 4096; generation handles one image at a time. The renderer requires positive dimensions divisible by 32. The recorded quality/latency suite uses 1024x1024 only; other sizes are not benchmarked here. Matching seeds across Torch and MLX does not reproduce noise sequences.
 

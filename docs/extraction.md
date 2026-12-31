@@ -11,7 +11,7 @@ SHA-256 at extraction:
 
 DiT and scheduler were initially copied unchanged. Subsequent cleanup applies formatting/import organization and strict zip-length checks; model equations are preserved. DC-AE uses a package-relative DiT import. Gemma includes only config and neural-network classes, with unused imports removed; product loaders and compressed vocabulary processing were excluded.
 
-Licenses and upstream lineage remain to be verified before redistribution.
+Component licensing and inspected distribution notices are recorded in [the licensing review](../licenses/model-license-review.md). These extraction hashes record code provenance; they do not independently establish ownership or change any component's license.
 
 Additional extracted/derived implementation:
 - `convert.py`: reuses Floyd weight tensor mappings and key/shape validation; CLI is local-only with an explicit output, pinned manifest metadata, and output hashes.

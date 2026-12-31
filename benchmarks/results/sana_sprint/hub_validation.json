@@ -1,0 +1,82 @@
+{
+  "validation_date": "2026-12-31",
+  "source_commit": "fcbdac12c24394608b80402180cd83ce78ce1612",
+  "model_repo": "Nick-OneDrop/Sana-Sprint-0.6B-MLX-DiT4bit-Gemma8bit",
+  "model_revision": "0d3262554a055081b0ff288bc2a387642a8028b1",
+  "release_file_count": 30,
+  "release_bytes": 3499668915,
+  "isolated_noneditable_install": true,
+  "installed_runtime_source_hashes_match": true,
+  "versions": {
+    "python": "3.12.13",
+    "mlx-ports": "0.0.1",
+    "mlx": "0.32.5",
+    "transformers": "5.24.1",
+    "huggingface-hub": "1.33.0",
+    "numpy": "2.6.0",
+    "pillow": "13.0.0"
+  },
+  "torch_installed": false,
+  "vocab_size": 256000,
+  "precision": {
+    "dit_bits": 4,
+    "gemma_bits": 8,
+    "gemma_embedding_bits": 8
+  },
+  "all_manifest_checksums_verified": true,
+  "unit_tests_passed": 10,
+  "settings": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 2,
+    "guidance": 4.5,
+    "seed": 42,
+    "rng": "MLX"
+  },
+  "online": {
+    "passed": true,
+    "images": [
+      {
+        "file": "seaside.png",
+        "pixel_sha256": "29b952d046e0999ac2d580c8a70bc853f331acf1eba95d9b98aa25031cc9c39b",
+        "maximum_pixel_difference_from_release_example": 0
+      },
+      {
+        "file": "fox.png",
+        "pixel_sha256": "a59b750da2f26ee733ae6220db30df952a306f3694c13d07c7d69fcb901a7bd0",
+        "maximum_pixel_difference_from_release_example": 0
+      },
+      {
+        "file": "library.png",
+        "pixel_sha256": "2ef67028f14f45f84dcfbfe0255cca60fada3c427e957a9f1819a642f7c46479",
+        "maximum_pixel_difference_from_release_example": 0
+      }
+    ]
+  },
+  "offline": {
+    "passed": true,
+    "local_files_only": true,
+    "saved_token_available": false,
+    "network_connect_blocked": true,
+    "network_attempts": 0,
+    "images": [
+      {
+        "file": "seaside.png",
+        "pixel_sha256": "29b952d046e0999ac2d580c8a70bc853f331acf1eba95d9b98aa25031cc9c39b",
+        "maximum_pixel_difference_from_release_example": 0
+      },
+      {
+        "file": "fox.png",
+        "pixel_sha256": "a59b750da2f26ee733ae6220db30df952a306f3694c13d07c7d69fcb901a7bd0",
+        "maximum_pixel_difference_from_release_example": 0
+      },
+      {
+        "file": "library.png",
+        "pixel_sha256": "2ef67028f14f45f84dcfbfe0255cca60fada3c427e957a9f1819a642f7c46479",
+        "maximum_pixel_difference_from_release_example": 0
+      }
+    ]
+  },
+  "download_transport": "HTTP with HF_HUB_DISABLE_XET=1 after interrupting an Xet attempt with no visible progress; specific to this validation environment.",
+  "scope": "Installation, integrity and inference smoke checks only. No numerical-quality or performance benchmark rerun."
+}
