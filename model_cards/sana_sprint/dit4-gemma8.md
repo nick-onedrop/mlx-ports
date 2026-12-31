@@ -15,7 +15,7 @@ tags:
 # SANA-Sprint 0.6B MLX — DiT 4bit / Gemma 8bit
 
 An MLX conversion of SANA-Sprint 0.6B for local image generation on Apple Silicon.
-This MLX port is maintained by Nick One-Drop. It originated in Floyd, a macOS music visualizer developed by monore.
+This MLX port is maintained by Nick One-Drop.
 
 - **Original project:** [SANA](https://github.com/NVlabs/Sana)
 - **Original model weights:** [SANA-Sprint 0.6B Diffusers checkpoint](https://huggingface.co/Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers/tree/aa76e7f4f4928f378716b6716a2130fba3caf5b1)
@@ -73,7 +73,7 @@ Examples are generated using this package's MLX RNG, seed 42, 1024x1024, two ste
 
 The 0.6B parameter designation refers to the DiT; Gemma is an additional component. This is a custom mlx_ports runtime bundle, not a Diffusers or hosted Inference API integration.
 
-The entire **256000-token vocabulary** and tokenizer are retained. No Floyd vocabulary pruning or product head is included. Total weight files: about **3.456 GB**, excluding tokenizer and metadata. Gemma is an encoder, not an independently exposed chat model. Only the DC-AE decoder is included; no image-to-image encoder is provided.
+The entire **256000-token vocabulary** and tokenizer are retained. Total weight files: about **3.456 GB**, excluding tokenizer and metadata. Gemma is an encoder, not an independently exposed chat model. Only the DC-AE decoder is included; no image-to-image encoder is provided.
 
 ## Measured results
 
@@ -102,6 +102,4 @@ Quantization can change composition, faces, poses and typography. Fine text and 
 
 This bundle has **mixed component terms**. DiT/DC-AE conversion files follow the upstream Apache-2.0 terms. Gemma and its tokenizer remain subject to the Gemma Terms of Use and Prohibited Use Policy. The code license does not replace those terms. See LICENSE, NOTICE, licenses/gemma/terms.md, licenses/gemma/prohibited-use.md, and MODIFICATIONS.md. Use/distribution of Gemma components is governed by the restrictions incorporated in LICENSE.
 
-Credit: SANA-Sprint authors, NVIDIA, MIT Han Lab/DC-AE authors, Google/Gemma authors, Hugging Face Diffusers and Transformers contributors, Apple MLX contributors, and monore's Floyd implementation. No endorsement by upstream authors is implied.
-
-monore: https://playmonore.com
+Credit: SANA-Sprint authors, NVIDIA, MIT Han Lab/DC-AE authors, Google/Gemma authors, Hugging Face Diffusers and Transformers contributors, and Apple MLX contributors. No endorsement by upstream authors is implied.
