@@ -45,7 +45,7 @@ pipe = load(
     verify_checksums=True,
 )
 image = pipe.generate(
-    "A quiet seaside town at sunset",
+    "A red fox standing in snow beneath dark pine trees",
     width=1024,
     height=1024,
     num_inference_steps=2,
@@ -86,3 +86,5 @@ No login is needed to use a complete local cache offline. Missing files must be 
 The [verification record](../benchmarks/results/sana_sprint/hub_validation.json) records the tested revisions and package versions. All 30 release files passed checksum verification. Three online outputs and three outputs in a separate offline process matched the uploaded example pixels exactly at seed 42, 1024x1024, two steps and guidance 4.5. The offline process had no saved token, blocked socket connections and attempted zero connections. Ten unit tests passed in the independent installation, and its installed runtime source hashes matched the release provenance.
 
 These are installation, integrity and inference smoke checks. Numerical comparisons and performance measurements remain the separate [historical evaluation](../benchmarks/results/sana_sprint/evaluation-v1/summary.md). Generated output remains subject to the model limitations and component terms described in the Model Card and [licensing review](../licenses/model-license-review.md).
+
+For rebuilding or quantizing original checkpoints, see [conversion and quantization](conversion.md). That workflow is optional for inference.
